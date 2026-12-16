@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none" role="img">
+  <rect width="800" height="1000" fill="#F1EEEA"/>
+  <rect x="56" y="56" width="688" height="888" stroke="#E4E1DD"/>
+  <path d="M352 438h96" stroke="#165B60"/>
+  <text x="400" y="548" text-anchor="middle" fill="#165B60" font-family="Georgia, 'Times New Roman', serif" font-size="128" letter-spacing="8">SP</text>
+  <path d="M352 590h96" stroke="#165B60"/>
+</svg>
