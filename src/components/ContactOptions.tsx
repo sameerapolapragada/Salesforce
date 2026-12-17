@@ -1,8 +1,8 @@
-import { Calendar, Mail } from "lucide-react";
-import Image from "next/image";
+import { Calendar, ExternalLink, Mail } from "lucide-react";
 import type { ReactNode } from "react";
 import { ConsultationBookButton } from "@/components/ConsultationBookButton";
 import { CopyEmailAddress } from "@/components/CopyEmailAddress";
+import { ProfileImage } from "@/components/ProfileImage";
 import { siteConfig } from "@/data/site";
 import { getEmailContactLink, getLinkedInContactLink } from "@/lib/contact-links";
 
@@ -110,15 +110,13 @@ export function ContactOptions({ schedulingUrl }: { schedulingUrl: string | null
               Connect on LinkedIn
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              Follow my professional journey, explore Salesforce insights and connect with me for industry discussions and collaborations.
+              Let&apos;s connect, share Salesforce insights and explore professional opportunities.
             </p>
             <div className="mt-5 flex items-center gap-3">
-              <Image
-                src={siteConfig.profileImage.src}
-                alt=""
-                width={48}
-                height={48}
-                className="h-12 w-12 rounded-full border border-line object-cover"
+              <ProfileImage
+                decorative
+                sizes="72px"
+                className="h-[72px] w-[72px] shrink-0 rounded-full border border-line"
               />
               <div>
                 <p className="text-sm font-medium text-ink">{siteConfig.name}</p>
@@ -130,9 +128,11 @@ export function ContactOptions({ schedulingUrl }: { schedulingUrl: string | null
                 href={linkedIn.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-5 inline-flex items-center px-5 py-3 text-sm font-medium transition-colors duration-200 ${outlineClass}`}
+                className={`mt-5 inline-flex items-center gap-2 px-5 py-3 text-sm font-medium transition-colors duration-200 ${outlineClass}`}
               >
                 View LinkedIn Profile
+                <ExternalLink size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : null}
           </div>

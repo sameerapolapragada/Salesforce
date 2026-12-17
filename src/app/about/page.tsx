@@ -1,6 +1,6 @@
 import { Briefcase, Building2, Calendar, Landmark, Layers, type LucideIcon } from "lucide-react";
-import Image from "next/image";
 import { ConsultationCTA } from "@/components/ConsultationCTA";
+import { ProfileImage } from "@/components/ProfileImage";
 import { Container } from "@/components/Container";
 import { FadeIn } from "@/components/FadeIn";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -32,15 +32,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(220px,0.72fr)_minmax(0,1.2fr)] lg:gap-20">
             <figure className="mx-auto w-full max-w-[280px] lg:max-w-[320px]">
               <div className="aspect-square overflow-hidden rounded-full border border-line bg-canvas-muted">
-                <Image
-                  src={siteConfig.profileImage.src}
-                  alt={siteConfig.profileImage.alt}
-                  width={siteConfig.profileImage.width}
-                  height={siteConfig.profileImage.height}
-                  priority
-                  sizes="320px"
-                  className="h-full w-full object-cover"
-                />
+                <ProfileImage preload sizes="320px" className="h-full w-full" />
               </div>
             </figure>
 

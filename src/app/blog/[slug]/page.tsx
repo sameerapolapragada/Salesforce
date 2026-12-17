@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleContent } from "@/components/blog/ArticleContent";
+import { ProfileImage } from "@/components/ProfileImage";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { ShareArticle } from "@/components/blog/ShareArticle";
 import { TableOfContents } from "@/components/blog/TableOfContents";
@@ -112,10 +113,13 @@ async function ArticleBody({ params }: ArticleRouteProps) {
           </p>
         ) : null}
         <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight text-ink md:text-5xl">{article.title}</h1>
-        <p className="mt-5 text-sm text-muted">
-          {article.author_name} · {formatArticleDate(article.published_at)} · Updated {formatArticleDate(article.updated_at)} ·{" "}
-          {readingTimeLabel(article.reading_time_minutes)}
-        </p>
+        <div className="mt-5 flex items-center gap-3">
+          <ProfileImage decorative sizes="48px" className="h-12 w-12 shrink-0 rounded-full border border-line" />
+          <p className="text-sm text-muted">
+            {article.author_name} · {formatArticleDate(article.published_at)} · Updated {formatArticleDate(article.updated_at)} ·{" "}
+            {readingTimeLabel(article.reading_time_minutes)}
+          </p>
+        </div>
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- Cover URLs come from the CMS and are not known at build time.
           <img src={cover} alt={article.cover_image_alt || ""} className="mt-8 aspect-[16/8] w-full border border-line object-cover" />

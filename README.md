@@ -11,7 +11,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Replace the placeholders in `src/data/site.ts` before publishing: domain, email, LinkedIn, booking URL, and portrait. Certification slots stay in `src/data/certifications.ts`. Service names and starting prices stay in `src/data/services.ts`.
+Replace the placeholders in `src/data/site.ts` before publishing: domain, email, and booking URL. The portrait is `public/images/sameera-profile.webp`. Certification slots stay in `src/data/certifications.ts`. Service names and starting prices stay in `src/data/services.ts`.
 
 Copy `.env.example` to `.env.local`. Leave values empty until the services below are configured. Do not commit `.env.local`.
 
