@@ -14,6 +14,7 @@ import { getService, serviceLabel } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { formatArticleDate, readingTimeLabel } from "@/lib/blog/format";
 import { getPublishedArticle, listRelatedArticles } from "@/lib/repositories/blog";
+import { publicCoverSrc } from "@/lib/blog/cover";
 import { absoluteUrl } from "@/lib/site-url";
 
 type ArticleRouteProps = { params: Promise<{ slug: string }> };
@@ -39,7 +40,9 @@ export async function generateMetadata({ params }: ArticleRouteProps): Promise<M
       siteName: siteConfig.name,
       publishedTime: article.published_at,
       modifiedTime: article.updated_at,
-      images: article.cover_image_url?.startsWith("https://") ? [{ url: article.cover_image_url }] : undefined,
+      images: publicCoverSrc(article.cover_image_url)
+        ? [{ url: article.cover_image_url?.startsWith("https://") ? article.cover_image_url : absoluteUrl(article.cover_image_url ?? "") }]
+        : undefined,
     },
   };
 }
@@ -61,7 +64,7 @@ async function ArticleBody({ params }: ArticleRouteProps) {
   const related = await listRelatedArticles(article);
   const service = article.related_service_id ? getService(article.related_service_id) : undefined;
   const url = absoluteUrl(`/blog/${article.slug}`);
-  const cover = article.cover_image_url?.startsWith("https://") ? article.cover_image_url : null;
+  const cover = publicCoverSrc(article.cover_image_url);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -122,7 +125,7 @@ async function ArticleBody({ params }: ArticleRouteProps) {
         </div>
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- Cover URLs come from the CMS and are not known at build time.
-          <img src={cover} alt={article.cover_image_alt || ""} className="mt-8 aspect-[16/8] w-full border border-line object-cover" />
+          <img src={cover} alt={article.cover_image_alt || ""} className="mt-8 aspect-[16/9] w-full border border-line object-contain bg-canvas-muted" />
         ) : null}
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
@@ -141,9 +144,9 @@ async function ArticleBody({ params }: ArticleRouteProps) {
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           <section className="border border-line bg-canvas-muted p-6">
-            <h2 className="font-serif text-2xl text-ink">Never miss an insight.</h2>
+            <h2 className="font-serif text-2xl text-ink">Stay ahead with Salesforce.</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Get practical Salesforce tutorials and new articles in your inbox.
+              Subscribe to Salesforce Insights for practical tutorials, technical perspectives and the latest Salesforce updates.
             </p>
             <div className="mt-5">
               <SubscribeButton

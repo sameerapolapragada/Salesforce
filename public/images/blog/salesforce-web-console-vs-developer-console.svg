@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <rect width="1200" height="675" fill="#FAF8F5"/>
+  <rect x="72" y="72" width="1056" height="531" fill="none" stroke="#E4E1DD"/>
+  <rect x="180" y="160" width="840" height="380" fill="#fff" stroke="#E4E1DD"/><rect x="180" y="160" width="840" height="48" fill="#165B60"/><rect x="230" y="260" width="420" height="14" fill="#171A23" opacity="0.7"/><rect x="230" y="300" width="360" height="14" fill="#165B60" opacity="0.45"/><rect x="230" y="340" width="480" height="14" fill="#E4E1DD"/><rect x="230" y="380" width="300" height="14" fill="#E4E1DD"/>
+  <text x="96" y="620" fill="#165B60" font-family="Georgia, serif" font-size="28">Salesforce Insights</text>
+</svg>

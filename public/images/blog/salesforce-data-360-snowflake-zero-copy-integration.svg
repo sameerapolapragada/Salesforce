@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <rect width="1200" height="675" fill="#FAF8F5"/>
+  <rect x="72" y="72" width="1056" height="531" fill="none" stroke="#E4E1DD"/>
+  <ellipse cx="320" cy="250" rx="120" ry="40" fill="#fff" stroke="#165B60" stroke-width="8"/><path d="M200 250 V420 C200 442 440 442 440 420 V250" fill="none" stroke="#165B60" stroke-width="8"/><ellipse cx="860" cy="250" rx="120" ry="40" fill="#fff" stroke="#171A23" stroke-width="6"/><path d="M740 250 V420 C740 442 980 442 980 420 V250" fill="none" stroke="#171A23" stroke-width="6"/><path d="M450 340 H730" stroke="#E4E1DD" stroke-width="10" stroke-dasharray="16 14"/>
+  <text x="96" y="620" fill="#165B60" font-family="Georgia, serif" font-size="28">Salesforce Insights</text>
+</svg>

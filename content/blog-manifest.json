@@ -1,0 +1,1032 @@
+{
+  "generatedAt": "2026-12-17T07:57:10.592Z",
+  "siteUrl": "https://example.com",
+  "status": "draft",
+  "note": "Supabase is the published source of truth after an approved import. These files are the editable source.",
+  "articles": [
+    {
+      "title": "AIforce and Headless Salesforce: Is the Traditional CRM Interface Becoming Optional?",
+      "slug": "aiforce-headless-salesforce-crm-architecture",
+      "wordCount": 749,
+      "primaryKeyword": "Headless Salesforce",
+      "secondaryKeywords": [
+        "Salesforce AIforce",
+        "Headless CRM",
+        "Salesforce API architecture",
+        "Agentic CRM",
+        "Salesforce AI applications",
+        "Salesforce API integration",
+        "Conversational Salesforce",
+        "Enterprise CRM architecture"
+      ],
+      "longTailKeywords": [
+        "What is Headless Salesforce",
+        "How Salesforce AIforce enables headless CRM",
+        "Will AI replace traditional Salesforce interfaces"
+      ],
+      "searchIntent": "Technology discovery and architecture analysis",
+      "seoTitle": "Headless Salesforce and the AIforce Ecosystem Explained",
+      "seoDescription": "AIforce lets other applications call Salesforce through MCP. See which December 2026 dates are expectations, and why Lightning is not being discontinued.",
+      "category": "Agentforce & AI",
+      "tags": [
+        "AIforce",
+        "Architecture",
+        "APIs",
+        "Agentforce",
+        "Headless",
+        "Governance"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "salesforce-administration",
+      "relatedArticles": [
+        "salesforce-chatgptforce-openai-crm-integration",
+        "salesforce-geminiforce-google-gemini-integration",
+        "salesforce-agentforce-multi-agent-architecture"
+      ],
+      "coverImageUrl": "/images/blog/aiforce-headless-salesforce-crm-architecture.svg",
+      "sources": [
+        {
+          "title": "Salesforce Expands AIforce",
+          "organization": "Salesforce",
+          "date": "2026-12-03",
+          "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/"
+        },
+        {
+          "title": "Salesforce and OpenAI Introduce ChatGPTforce",
+          "organization": "Salesforce",
+          "date": "2026-12-02",
+          "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+        },
+        {
+          "title": "Google Cloud and Salesforce Launch Geminiforce",
+          "organization": "Salesforce",
+          "date": "2026-12-09",
+          "url": "https://www.salesforce.com/news/stories/geminiforce-announcement/"
+        },
+        {
+          "title": "The Salesforce Developer's Guide to the Winter '27 Release",
+          "organization": "Salesforce",
+          "date": "2026-10-05",
+          "url": "https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "December 2026 dates are expectations in the announcement. Lightning is not described as discontinued.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Agentforce and Marketing Cloud: The Future of Two-Way Conversational Email",
+      "slug": "salesforce-agentforce-marketing-cloud-conversational-email",
+      "wordCount": 714,
+      "primaryKeyword": "Agentforce Marketing Cloud",
+      "secondaryKeywords": [
+        "Salesforce conversational email",
+        "Salesforce Marketing Cloud AI",
+        "Agentforce email automation",
+        "Two-way email automation",
+        "Salesforce customer engagement",
+        "AI marketing automation",
+        "Personalized customer journeys",
+        "Salesforce marketing agents"
+      ],
+      "longTailKeywords": [
+        "How Agentforce enables conversational email",
+        "Salesforce Marketing Cloud AI email capabilities",
+        "Two-way conversational email for customer engagement"
+      ],
+      "searchIntent": "Technology education and commercial investigation",
+      "seoTitle": "Agentforce Marketing Cloud Conversational Email Guide",
+      "seoDescription": "Two-way email in Marketing Cloud Next is not the same product as Account Engagement. See what is generally available and what you still govern.",
+      "category": "Agentforce & AI",
+      "tags": [
+        "Marketing Cloud",
+        "Agentforce",
+        "Email",
+        "Journeys",
+        "Consent",
+        "Customer engagement"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "general-inquiry",
+      "relatedArticles": [
+        "salesforce-agentforce-multi-agent-architecture",
+        "salesforce-data-360-rag-evaluation-ai-accuracy",
+        "salesforce-chatgptforce-openai-crm-integration"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-agentforce-marketing-cloud-conversational-email.svg",
+      "sources": [
+        {
+          "title": "Conversational Marketing Platform",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://www.salesforce.com/marketing/conversational-marketing/"
+        },
+        {
+          "title": "Set Up Conversational Email with Marketing Cloud Engagement+",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=mktg.mc_conv_email_mce_setup.htm&type=5"
+        },
+        {
+          "title": "Send a Conversational Email in a Journey",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=mktg.mc_jb_conversational_email.htm&type=5"
+        },
+        {
+          "title": "Marketing Cloud Spring '26 Release: What You Need to Know",
+          "organization": "Salesforce",
+          "date": "2026-02-17",
+          "url": "https://www.salesforce.com/blog/agentforce-marketing-spring-release/"
+        },
+        {
+          "title": "How to Build Conversational Email Strategies",
+          "organization": "Salesforce",
+          "date": "2026-03-16",
+          "url": "https://www.salesforce.com/blog/conversational-email-strategies/"
+        }
+      ],
+      "sourceVerification": "Cited public URLs were reachable in this review",
+      "unresolved": "Generally available wording is Salesforce's, for Marketing Cloud Next. Account Engagement is a different product. No conversion rate is claimed.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Agentforce Multi-Agent Architecture: How Enterprise AI Agents Work Together",
+      "slug": "salesforce-agentforce-multi-agent-architecture",
+      "wordCount": 706,
+      "primaryKeyword": "Salesforce Agentforce architecture",
+      "secondaryKeywords": [
+        "Salesforce Agentforce multi-agent",
+        "Salesforce AI agents",
+        "Agent Script",
+        "Multi-agent orchestration",
+        "Agentforce actions",
+        "Enterprise AI architecture",
+        "Salesforce agent automation",
+        "AI agent governance"
+      ],
+      "longTailKeywords": [
+        "How Salesforce Agentforce multi-agent architecture works",
+        "How enterprise Salesforce AI agents collaborate",
+        "Salesforce Agentforce architecture best practices"
+      ],
+      "searchIntent": "Technical education and enterprise architecture",
+      "seoTitle": "Salesforce Agentforce Architecture for Multiple Agents",
+      "seoDescription": "Winter '27 made Agentforce multi-agent solutions generally available. Separate that fact from orchestration patterns you still have to design.",
+      "category": "Agentforce & AI",
+      "tags": [
+        "Agentforce",
+        "Architecture",
+        "Agent Script",
+        "AI agents",
+        "Governance",
+        "Automation"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "flow-automation",
+      "relatedArticles": [
+        "aiforce-headless-salesforce-crm-architecture",
+        "salesforce-guardian-mcp-security-ai-agents",
+        "salesforce-data-360-rag-evaluation-ai-accuracy"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-agentforce-multi-agent-architecture.svg",
+      "sources": [
+        {
+          "title": "The Salesforce Developer's Guide to the Winter '27 Release",
+          "organization": "Salesforce",
+          "date": "2026-10-05",
+          "url": "https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release"
+        },
+        {
+          "title": "Salesforce Expands AIforce",
+          "organization": "Salesforce",
+          "date": "2026-12-03",
+          "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/"
+        },
+        {
+          "title": "Monitor MCP Server Configurations in Security Center (Beta)",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_security_center_mcp_servers.htm&release=264&type=5"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "General availability is from the Winter '27 developer guide, which returned 403 and was not re-read. A supervisor-style handoff is labeled as a design, not a feature name.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Governing AI-Generated Salesforce Code Before Production Deployment",
+      "slug": "salesforce-ai-generated-code-governance",
+      "wordCount": 748,
+      "primaryKeyword": "Salesforce AI code governance",
+      "secondaryKeywords": [
+        "AI-generated Apex code",
+        "Salesforce Apex code review",
+        "Salesforce DevOps",
+        "Salesforce deployment governance",
+        "Salesforce security testing",
+        "Salesforce change management",
+        "AI coding assistants",
+        "Salesforce compliance controls"
+      ],
+      "longTailKeywords": [
+        "How to review AI-generated Salesforce Apex code",
+        "Salesforce AI code deployment best practices",
+        "How to govern AI-generated code in regulated industries"
+      ],
+      "searchIntent": "Technical governance and risk management",
+      "seoTitle": "Govern AI-Generated Salesforce Code Before Release",
+      "seoDescription": "Review AI-generated Apex for security, bulk patterns, and tests before release. A checklist is a recommendation, not a compliance certification.",
+      "category": "Security & Access",
+      "tags": [
+        "Governance",
+        "Apex",
+        "Security",
+        "DevOps",
+        "Code review",
+        "AI"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "security-access-review",
+      "relatedArticles": [
+        "salesforce-flow-security-user-context-system-context",
+        "salesforce-flow-test-mode-testing-best-practices",
+        "salesforce-guardian-mcp-security-ai-agents"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-ai-generated-code-governance.svg",
+      "sources": [
+        {
+          "title": "Set Flow Run Context",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&language=en_US&type=5"
+        },
+        {
+          "title": "Platform sharing and visibility updates for Winter '27",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-architect-certification-maintenance-winter-27/discover-whats-new-with-platform-sharing-and-visibility-for-winter-27"
+        },
+        {
+          "title": "Web Console FAQ",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://developer.salesforce.com/docs/platform/webconsole/guide/faq.html"
+        },
+        {
+          "title": "Flow Test Mode (Beta): The Future of Flow Testing",
+          "organization": "Salesforce",
+          "date": "2026-09-29",
+          "url": "https://admin.salesforce.com/blog/2026/flow-test-mode-beta-the-future-of-flow-testing"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "The checklist is a recommendation. It is not a NIST, SOX, or other compliance certification. Confirm the Apex user-mode default on the Trailhead unit before relying on the API version.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "ChatGPTforce Explained: How Salesforce and OpenAI Are Transforming Enterprise CRM",
+      "slug": "salesforce-chatgptforce-openai-crm-integration",
+      "wordCount": 762,
+      "primaryKeyword": "Salesforce ChatGPT integration",
+      "secondaryKeywords": [
+        "ChatGPTforce",
+        "Salesforce OpenAI integration",
+        "Salesforce AI CRM",
+        "ChatGPT enterprise CRM",
+        "Agentforce",
+        "Conversational CRM",
+        "Enterprise AI agents",
+        "Salesforce artificial intelligence"
+      ],
+      "longTailKeywords": [
+        "What is Salesforce ChatGPTforce",
+        "How ChatGPTforce works with Salesforce",
+        "Salesforce and OpenAI CRM partnership explained"
+      ],
+      "searchIntent": "Informational and emerging technology discovery",
+      "seoTitle": "Salesforce ChatGPT Integration: ChatGPTforce Explained",
+      "seoDescription": "ChatGPTforce brings Salesforce workflows into ChatGPT. See what is available now, what is still coming, and how permissions and approvals apply.",
+      "category": "Agentforce & AI",
+      "tags": [
+        "ChatGPTforce",
+        "Agentforce",
+        "OpenAI",
+        "CRM",
+        "MCP",
+        "Security"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "salesforce-administration",
+      "relatedArticles": [
+        "salesforce-geminiforce-google-gemini-integration",
+        "aiforce-headless-salesforce-crm-architecture",
+        "salesforce-agentforce-multi-agent-architecture",
+        "salesforce-guardian-mcp-security-ai-agents"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-chatgptforce-openai-crm-integration.svg",
+      "sources": [
+        {
+          "title": "Salesforce and OpenAI Introduce ChatGPTforce",
+          "organization": "Salesforce",
+          "date": "2026-12-02",
+          "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+        },
+        {
+          "title": "Salesforce Expands AIforce",
+          "organization": "Salesforce",
+          "date": "2026-12-03",
+          "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/"
+        },
+        {
+          "title": "Google Cloud and Salesforce Launch Geminiforce",
+          "organization": "Salesforce",
+          "date": "2026-12-09",
+          "url": "https://www.salesforce.com/news/stories/geminiforce-announcement/"
+        }
+      ],
+      "sourceVerification": "Cited public URLs were reachable in this review",
+      "unresolved": "Available-now and coming-soon items follow the December 2, 2026 press release. The release says unreleased features may be mentioned.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce CPQ vs Revenue Cloud in 2027: Should Your Business Migrate?",
+      "slug": "salesforce-cpq-vs-revenue-cloud-2027",
+      "wordCount": 757,
+      "primaryKeyword": "Salesforce CPQ vs Revenue Cloud",
+      "secondaryKeywords": [
+        "Salesforce CPQ migration",
+        "Salesforce Revenue Cloud",
+        "Salesforce quote-to-cash",
+        "Salesforce product configuration",
+        "Revenue Cloud pricing",
+        "Salesforce billing",
+        "Salesforce pricing rules",
+        "Salesforce revenue lifecycle management"
+      ],
+      "longTailKeywords": [
+        "Should existing Salesforce CPQ customers migrate to Revenue Cloud",
+        "Salesforce CPQ and Revenue Cloud differences",
+        "Salesforce Revenue Cloud migration checklist"
+      ],
+      "searchIntent": "Commercial investigation and technology decision making",
+      "seoTitle": "Salesforce CPQ vs Revenue Cloud: A 2027 Decision Guide",
+      "seoDescription": "Compare Salesforce CPQ with Revenue Cloud Advanced without invented prices. See what end of sale means and how to judge whether a migration is worth it.",
+      "category": "CPQ",
+      "tags": [
+        "CPQ",
+        "Revenue Cloud",
+        "Quote to cash",
+        "Pricing",
+        "Migration",
+        "Licensing"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "salesforce-administration",
+      "relatedArticles": [
+        "salesforce-spring-27-release-readiness-checklist",
+        "salesforce-data-360-snowflake-zero-copy-integration"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-cpq-vs-revenue-cloud-2027.svg",
+      "sources": [
+        {
+          "title": "Salesforce CPQ Not End of Life: What End of Sales Means",
+          "organization": "Salesforce",
+          "date": "2026-07-10",
+          "url": "https://www.salesforce.com/sales/cpq/end-of-life/"
+        },
+        {
+          "title": "Migrate to Revenue Cloud",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=ind.rev_data_migration.htm&language=en_US&type=5"
+        },
+        {
+          "title": "Migration Tools and Accelerators",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=ind.rev_migration_tools.htm&language=en_US&type=5"
+        },
+        {
+          "title": "Salesforce CPQ product page",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://www.salesforce.com/sales/cpq/"
+        }
+      ],
+      "sourceVerification": "Cited public URLs were reachable in this review",
+      "unresolved": "End of sale is not end of life, and no license price is stated. Salesforce does not describe a forced migration in the July 10, 2026 article.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Data 360 RAG Evaluation: How to Measure AI Accuracy and Retrieval Quality",
+      "slug": "salesforce-data-360-rag-evaluation-ai-accuracy",
+      "wordCount": 752,
+      "primaryKeyword": "Salesforce RAG evaluation",
+      "secondaryKeywords": [
+        "Salesforce Data 360 RAG",
+        "Retrieval augmented generation",
+        "Agentforce RAG",
+        "AI accuracy evaluation",
+        "RAG faithfulness",
+        "AI retrieval relevance",
+        "Salesforce Retriever Playground",
+        "Enterprise AI evaluation"
+      ],
+      "longTailKeywords": [
+        "How to evaluate Salesforce RAG performance",
+        "How to measure Agentforce retrieval accuracy",
+        "Salesforce Data 360 retriever evaluation metrics"
+      ],
+      "searchIntent": "Technical education and AI engineering",
+      "seoTitle": "Salesforce Data 360 RAG Evaluation: A Practical Guide",
+      "seoDescription": "Measure retriever context precision and faithfulness in Data 360 before you judge the agent's answer. These metrics are not a finished accuracy score.",
+      "category": "Agentforce & AI",
+      "tags": [
+        "Data 360",
+        "RAG",
+        "Agentforce",
+        "Evaluation",
+        "Retriever",
+        "Accuracy"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "general-inquiry",
+      "relatedArticles": [
+        "salesforce-data-360-snowflake-zero-copy-integration",
+        "salesforce-agentforce-multi-agent-architecture",
+        "salesforce-guardian-mcp-security-ai-agents"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-data-360-rag-evaluation-ai-accuracy.svg",
+      "sources": [
+        {
+          "title": "The Salesforce Developer's Guide to the Winter '27 Release",
+          "organization": "Salesforce",
+          "date": "2026-10-05",
+          "url": "https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release"
+        },
+        {
+          "title": "Billing Considerations for Testing Retrievers",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_retriever_testing_billing.htm&type=5"
+        },
+        {
+          "title": "About Salesforce Data 360",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud.htm&language=en_US"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "Metric names come from the Winter '27 developer guide, which returned 403 and was not re-read. No evaluation was run for this article.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Data 360 and Snowflake: Zero-Copy Integration vs Traditional ETL",
+      "slug": "salesforce-data-360-snowflake-zero-copy-integration",
+      "wordCount": 719,
+      "primaryKeyword": "Salesforce Snowflake integration",
+      "secondaryKeywords": [
+        "Salesforce Data 360",
+        "Salesforce Data Cloud",
+        "Snowflake zero-copy integration",
+        "Salesforce ETL",
+        "Data federation",
+        "Enterprise data warehouse",
+        "Salesforce data migration",
+        "Federated data access"
+      ],
+      "longTailKeywords": [
+        "How to integrate Salesforce Data 360 with Snowflake",
+        "Salesforce zero-copy integration vs ETL",
+        "Snowflake Salesforce data integration architecture"
+      ],
+      "searchIntent": "Technical architecture and integration evaluation",
+      "seoTitle": "Salesforce Snowflake Integration: Zero Copy vs ETL",
+      "seoDescription": "Compare Data 360 zero-copy Snowflake access with traditional ETL. Federation avoids a stored copy, not the compute or governance cost of querying it.",
+      "category": "Integration & Data",
+      "tags": [
+        "Data 360",
+        "Snowflake",
+        "Integration",
+        "ETL",
+        "Governance",
+        "Architecture"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "general-inquiry",
+      "relatedArticles": [
+        "salesforce-to-salesforce-retirement-migration-guide",
+        "salesforce-data-360-rag-evaluation-ai-accuracy"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-data-360-snowflake-zero-copy-integration.svg",
+      "sources": [
+        {
+          "title": "Data 360 Integrations",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-data-cloud-integrations.html"
+        },
+        {
+          "title": "About Salesforce Data 360",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud.htm&language=en_US"
+        },
+        {
+          "title": "Snowflake Connector",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-snowflake-connector.html"
+        },
+        {
+          "title": "Set up the Salesforce Data Cloud Zero-Copy connector",
+          "organization": "Snowflake",
+          "date": "",
+          "url": "https://docs.snowflake.com/en/user-guide/data-integration/zero-copy/salesforce/setup"
+        },
+        {
+          "title": "The Salesforce Developer's Guide to the Winter '27 Release",
+          "organization": "Salesforce",
+          "date": "2026-10-05",
+          "url": "https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "Zero copy is not zero cost. File federation on Government Cloud is still marked TBD in the connector notes.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Flow Security in Winter '27: Understanding User Context and System Context",
+      "slug": "salesforce-flow-security-user-context-system-context",
+      "wordCount": 783,
+      "primaryKeyword": "Salesforce Flow security",
+      "secondaryKeywords": [
+        "Salesforce Flow user context",
+        "Salesforce Flow system context",
+        "Salesforce Flow permissions",
+        "Salesforce Flow execution context",
+        "Salesforce record access",
+        "Salesforce field-level security",
+        "Salesforce permission sets",
+        "Salesforce Winter 27 Flow"
+      ],
+      "longTailKeywords": [
+        "Difference between Salesforce Flow user context and system context",
+        "How Salesforce Flow respects user permissions",
+        "Salesforce Flow security best practices"
+      ],
+      "searchIntent": "Technical education and security troubleshooting",
+      "seoTitle": "Salesforce Flow Security: User and System Contexts",
+      "seoDescription": "Winter '27 lets some Flows enforce the running user's permissions. See which Flow types and API versions qualify, and where system context still applies.",
+      "category": "Security & Access",
+      "tags": [
+        "Flow",
+        "Security",
+        "Permissions",
+        "Sharing",
+        "Winter 27",
+        "Access"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "security-access-review",
+      "relatedArticles": [
+        "salesforce-flow-test-mode-testing-best-practices",
+        "salesforce-guardian-mcp-security-ai-agents",
+        "salesforce-ai-generated-code-governance"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-flow-security-user-context-system-context.svg",
+      "sources": [
+        {
+          "title": "Set Flow Run Context",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&language=en_US&type=5"
+        },
+        {
+          "title": "Jen's Top Winter '27 Release Features For Admins",
+          "organization": "Salesforce",
+          "date": "2026-10-05",
+          "url": "https://admin.salesforce.com/blog/2026/jens-top-winter-27-release-features-for-admins"
+        },
+        {
+          "title": "Flow Metadata API",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_visual_workflow.htm"
+        },
+        {
+          "title": "Platform sharing and visibility updates for Winter '27",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://trailhead.salesforce.com/content/learn/modules/salesforce-architect-certification-maintenance-winter-27/discover-whats-new-with-platform-sharing-and-visibility-for-winter-27"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "User-context enforcement is limited to the Flow types and API version in Help. Not every Flow type uses the same permissions.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Flow Test Mode: How to Prevent Automation Failures Before Deployment",
+      "slug": "salesforce-flow-test-mode-testing-best-practices",
+      "wordCount": 788,
+      "primaryKeyword": "Salesforce Flow testing",
+      "secondaryKeywords": [
+        "Salesforce Flow Test Mode",
+        "Salesforce Flow debugging",
+        "Salesforce Flow test coverage",
+        "Salesforce Flow Builder",
+        "Salesforce regression testing",
+        "Record-triggered Flow testing",
+        "Salesforce automation testing",
+        "Salesforce Flow best practices"
+      ],
+      "longTailKeywords": [
+        "How to test Salesforce Flows before deployment",
+        "Salesforce Flow Test Mode beta explained",
+        "How to prevent Salesforce Flow production failures"
+      ],
+      "searchIntent": "Technical implementation and troubleshooting",
+      "seoTitle": "Salesforce Flow Test Mode: Testing Before You Deploy",
+      "seoDescription": "Flow Test Mode beta adds a test workspace, saved scenarios, mocks, and coverage. Learn what it covers and what a passing test does not prove.",
+      "category": "Flow & Automation",
+      "tags": [
+        "Flow",
+        "Testing",
+        "Automation",
+        "Winter 27",
+        "Deployment",
+        "Quality"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "flow-automation",
+      "relatedArticles": [
+        "salesforce-flow-security-user-context-system-context",
+        "salesforce-ai-generated-code-governance",
+        "salesforce-spring-27-release-readiness-checklist"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-flow-test-mode-testing-best-practices.svg",
+      "sources": [
+        {
+          "title": "Flow Test Mode (Beta): The Future of Flow Testing",
+          "organization": "Salesforce",
+          "date": "2026-09-29",
+          "url": "https://admin.salesforce.com/blog/2026/flow-test-mode-beta-the-future-of-flow-testing"
+        },
+        {
+          "title": "Admin Release Countdown: Get Ready for Spring '27",
+          "organization": "Salesforce",
+          "date": "2026-12-14",
+          "url": "https://admin.salesforce.com/blog/2026/admin-release-countdown-get-ready-for-spring-27"
+        },
+        {
+          "title": "Set Flow Run Context",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&language=en_US&type=5"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "Flow Test Mode is beta and limited to the Flow types Salesforce names. The admin post returned 403 and was not re-read. Passing tests are not org-wide regression proof.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Geminiforce Explained: What the Salesforce and Google AI Partnership Means for Businesses",
+      "slug": "salesforce-geminiforce-google-gemini-integration",
+      "wordCount": 722,
+      "primaryKeyword": "Salesforce Gemini integration",
+      "secondaryKeywords": [
+        "Geminiforce",
+        "Salesforce Google AI",
+        "Google Gemini Salesforce",
+        "Salesforce Slack integration",
+        "Tableau AI analytics",
+        "Enterprise AI agents",
+        "Salesforce Google Cloud partnership",
+        "Agentic enterprise"
+      ],
+      "longTailKeywords": [
+        "What is Salesforce Geminiforce",
+        "How Google Gemini integrates with Salesforce",
+        "Salesforce Gemini AI business use cases"
+      ],
+      "searchIntent": "Informational and commercial investigation",
+      "seoTitle": "Salesforce Gemini Integration: What Geminiforce Does",
+      "seoDescription": "Geminiforce connects Salesforce, Slack, and Tableau to Gemini. Separate the December 9, 2026 beta from capabilities Salesforce says are still coming.",
+      "category": "Agentforce & AI",
+      "tags": [
+        "Geminiforce",
+        "Gemini",
+        "Slack",
+        "Tableau",
+        "Agentforce",
+        "Governance"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "salesforce-administration",
+      "relatedArticles": [
+        "salesforce-chatgptforce-openai-crm-integration",
+        "salesforce-agentforce-multi-agent-architecture",
+        "aiforce-headless-salesforce-crm-architecture"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-geminiforce-google-gemini-integration.svg",
+      "sources": [
+        {
+          "title": "Google Cloud and Salesforce Launch Geminiforce",
+          "organization": "Salesforce",
+          "date": "2026-12-09",
+          "url": "https://www.salesforce.com/news/stories/geminiforce-announcement/"
+        },
+        {
+          "title": "Salesforce and OpenAI Introduce ChatGPTforce",
+          "organization": "Salesforce",
+          "date": "2026-12-02",
+          "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+        },
+        {
+          "title": "Salesforce Expands AIforce",
+          "organization": "Salesforce",
+          "date": "2026-12-03",
+          "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/"
+        }
+      ],
+      "sourceVerification": "Cited public URLs were reachable in this review",
+      "unresolved": "Salesforce in Gemini is described as beta in the December 9, 2026 story. No pricing or performance numbers are stated.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Guardian and MCP Security: Protecting Enterprise AI Agents",
+      "slug": "salesforce-guardian-mcp-security-ai-agents",
+      "wordCount": 739,
+      "primaryKeyword": "Salesforce MCP security",
+      "secondaryKeywords": [
+        "Salesforce Guardian",
+        "Model Context Protocol",
+        "MCP server security",
+        "Agentforce security",
+        "Enterprise AI governance",
+        "AI agent permissions",
+        "Prompt injection",
+        "Salesforce data protection"
+      ],
+      "longTailKeywords": [
+        "How Salesforce Guardian evaluates MCP security risks",
+        "Salesforce Agentforce MCP security best practices",
+        "How to secure third-party MCP servers"
+      ],
+      "searchIntent": "Technical security education and enterprise risk management",
+      "seoTitle": "Salesforce MCP Security: Guardian Risk Score Guide",
+      "seoDescription": "Security Center can score third-party MCP servers, and the metric is beta. Use the score as a review signal, not as a complete security guarantee.",
+      "category": "Security & Access",
+      "tags": [
+        "Security",
+        "MCP",
+        "Agentforce",
+        "Guardian",
+        "Governance",
+        "AI"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "security-access-review",
+      "relatedArticles": [
+        "salesforce-agentforce-multi-agent-architecture",
+        "salesforce-ai-generated-code-governance",
+        "salesforce-data-360-rag-evaluation-ai-accuracy"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-guardian-mcp-security-ai-agents.svg",
+      "sources": [
+        {
+          "title": "Monitor MCP Server Configurations in Security Center (Beta)",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_security_center_mcp_servers.htm&release=264&type=5"
+        },
+        {
+          "title": "Winter '27 Release: Top Development and Security Features",
+          "organization": "Salesforce",
+          "date": "2026-10-13",
+          "url": "https://www.salesforce.com/blog/platform-winter-27-release/"
+        },
+        {
+          "title": "Unlocking Trust and Security with AIforce in Salesforce Guardian",
+          "organization": "Salesforce",
+          "date": "2026-11-17",
+          "url": "https://admin.salesforce.com/blog/2026/unlocking-trust-security-with-aiforce-in-salesforce-guardian"
+        },
+        {
+          "title": "Explore New Features in Headless 360 Platform Development",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://trailhead.salesforce.com/content/learn/modules/winter-27-release-highlights/see-whats-new-headless-360-platform-developer-and-salesforce-guardian"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "Help labels the MCP Servers metric beta. A Low score is not a security guarantee. Runtime blocking of a changed tool is not claimed.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Spring '27 Release: The Complete Readiness Checklist for Administrators",
+      "slug": "salesforce-spring-27-release-readiness-checklist",
+      "wordCount": 848,
+      "primaryKeyword": "Salesforce Spring 27 release",
+      "secondaryKeywords": [
+        "Salesforce Spring 27 release notes",
+        "Salesforce Spring 27 release date",
+        "Salesforce release readiness",
+        "Salesforce sandbox preview",
+        "Salesforce seasonal release",
+        "Salesforce administrator checklist",
+        "Salesforce Spring 2027 updates"
+      ],
+      "longTailKeywords": [
+        "How to prepare for Salesforce Spring 27 release",
+        "Salesforce Spring 27 sandbox preview dates",
+        "Salesforce release readiness checklist for administrators"
+      ],
+      "searchIntent": "Informational and practical implementation guidance",
+      "seoTitle": "Salesforce Spring '27 Release Readiness for Admins",
+      "seoDescription": "Prepare for Salesforce Spring '27 with verified dates, sandbox preview steps, release-update review, and a practical administrator testing checklist.",
+      "category": "Salesforce Administration",
+      "tags": [
+        "Salesforce release",
+        "Spring 27",
+        "Sandbox preview",
+        "Release updates",
+        "Change management",
+        "Administration"
+      ],
+      "readingTimeMinutes": 5,
+      "relatedServiceId": "salesforce-administration",
+      "relatedArticles": [
+        "salesforce-to-salesforce-retirement-migration-guide",
+        "salesforce-flow-test-mode-testing-best-practices",
+        "salesforce-flow-security-user-context-system-context",
+        "salesforce-web-console-vs-developer-console"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-spring-27-release-readiness-checklist.svg",
+      "sources": [
+        {
+          "title": "Admin Release Countdown: Get Ready for Spring '27",
+          "organization": "Salesforce",
+          "date": "2026-12-14",
+          "url": "https://admin.salesforce.com/blog/2026/admin-release-countdown-get-ready-for-spring-27"
+        },
+        {
+          "title": "Salesforce Active Product & Feature Retirements",
+          "organization": "Salesforce",
+          "date": "2026-12-14",
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&language=en_US&type=1"
+        },
+        {
+          "title": "Salesforce Trust",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://status.salesforce.com/"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "No Spring '27 feature list is invented. Milestone dates come from the December 14, 2026 admin countdown, which returned 403 to this client and was not re-read.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce-to-Salesforce Retirement: Migration Options and a Spring '27 Readiness Checklist",
+      "slug": "salesforce-to-salesforce-retirement-migration-guide",
+      "wordCount": 717,
+      "primaryKeyword": "Salesforce to Salesforce retirement",
+      "secondaryKeywords": [
+        "Salesforce S2S retirement",
+        "Salesforce Spring 27 retirement",
+        "Salesforce integration alternatives",
+        "Salesforce org to org integration",
+        "Salesforce REST API",
+        "Salesforce data synchronization",
+        "Salesforce middleware",
+        "Salesforce integration migration"
+      ],
+      "longTailKeywords": [
+        "How to migrate from Salesforce to Salesforce",
+        "Alternatives to Salesforce to Salesforce integration",
+        "Salesforce S2S retirement migration checklist"
+      ],
+      "searchIntent": "Practical problem solving and migration planning",
+      "seoTitle": "Salesforce-to-Salesforce Retirement Migration Guide",
+      "seoDescription": "Salesforce-to-Salesforce retires in Spring '27. Review the official timeline, replacement options, and a checklist for a controlled migration.",
+      "category": "Integration & Data",
+      "tags": [
+        "Integration",
+        "Salesforce-to-Salesforce",
+        "Spring 27",
+        "Data",
+        "Migration",
+        "Architecture"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "salesforce-administration",
+      "relatedArticles": [
+        "salesforce-spring-27-release-readiness-checklist",
+        "salesforce-data-360-snowflake-zero-copy-integration"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-to-salesforce-retirement-migration-guide.svg",
+      "sources": [
+        {
+          "title": "Salesforce-to-Salesforce Retirement",
+          "organization": "Salesforce",
+          "date": "2026-11-25",
+          "url": "https://help.salesforce.com/s/articleView?id=005103355&language=en_US&type=1"
+        },
+        {
+          "title": "Salesforce to Salesforce Is Being Retired (Release Update)",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_sales_salesforce_to_salesforce_retiring_ru.htm&language=en_US&release=264&type=5"
+        },
+        {
+          "title": "Salesforce to Salesforce",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://help.salesforce.com/s/articleView?id=business_network_intro.htm&language=en_US&type=5"
+        },
+        {
+          "title": "Replace Salesforce to Salesforce Before Its Spring '27 Retirement",
+          "organization": "Salesforce",
+          "date": "2026-11-20",
+          "url": "https://www.salesforce.com/blog/salesforce-to-salesforce-replacement-architecture/"
+        },
+        {
+          "title": "Salesforce Active Product & Feature Retirements",
+          "organization": "Salesforce",
+          "date": "2026-12-14",
+          "url": "https://help.salesforce.com/s/articleView?id=000381744&language=en_US&type=1"
+        }
+      ],
+      "sourceVerification": "Cited public URLs were reachable in this review",
+      "unresolved": "Retirement follows the Help articles. The cutover is the instance's Spring '27 upgrade, not one global clock time.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    },
+    {
+      "title": "Salesforce Web Console vs Developer Console: A Practical Guide for Salesforce Developers",
+      "slug": "salesforce-web-console-vs-developer-console",
+      "wordCount": 772,
+      "primaryKeyword": "Salesforce Web Console",
+      "secondaryKeywords": [
+        "Salesforce Developer Console",
+        "Salesforce Web Console Winter 27",
+        "Salesforce Apex development",
+        "Salesforce browser IDE",
+        "Salesforce development tools",
+        "Salesforce SOQL",
+        "Salesforce debugging",
+        "Salesforce developer productivity"
+      ],
+      "longTailKeywords": [
+        "Difference between Salesforce Web Console and Developer Console",
+        "How to use Salesforce Web Console",
+        "Is Salesforce Developer Console being replaced"
+      ],
+      "searchIntent": "Technical education and product comparison",
+      "seoTitle": "Salesforce Web Console and Developer Console Compared",
+      "seoDescription": "Web Console is the Winter '27 browser IDE. Developer Console can be turned back on. Compare both with VS Code before you change a team workflow.",
+      "category": "Implementation",
+      "tags": [
+        "Web Console",
+        "Developer Console",
+        "Apex",
+        "Winter 27",
+        "Developer tools",
+        "SOQL"
+      ],
+      "readingTimeMinutes": 4,
+      "relatedServiceId": "general-inquiry",
+      "relatedArticles": [
+        "salesforce-ai-generated-code-governance",
+        "salesforce-flow-test-mode-testing-best-practices",
+        "salesforce-spring-27-release-readiness-checklist"
+      ],
+      "coverImageUrl": "/images/blog/salesforce-web-console-vs-developer-console.svg",
+      "sources": [
+        {
+          "title": "The Salesforce Developer's Guide to the Winter '27 Release",
+          "organization": "Salesforce",
+          "date": "2026-10-05",
+          "url": "https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release"
+        },
+        {
+          "title": "Web Console FAQ",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://developer.salesforce.com/docs/platform/webconsole/guide/faq.html"
+        },
+        {
+          "title": "Web Console overview",
+          "organization": "Salesforce",
+          "date": "",
+          "url": "https://developer.salesforce.com/docs/platform/webconsole/overview"
+        }
+      ],
+      "sourceVerification": "Help and news URLs were checked; admin or developer docs returned 403 and were not re-read",
+      "unresolved": "No Developer Console retirement date is stated. Web Console is not available on Government Cloud in the sources used. The FAQ returned 403 and was not re-read.",
+      "publicationReadiness": "Draft. Waiting for explicit publication approval."
+    }
+  ]
+}

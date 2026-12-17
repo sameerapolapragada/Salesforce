@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { publicCoverSrc } from "@/lib/blog/cover";
 import { formatArticleDate, readingTimeLabel } from "@/lib/blog/format";
 import type { BlogCard as BlogCardData } from "@/lib/repositories/blog";
 
 function Cover({ article }: { article: BlogCardData }) {
-  const remote = article.cover_image_url?.startsWith("https://") ? article.cover_image_url : null;
+  const remote = publicCoverSrc(article.cover_image_url);
   if (!remote) {
     return <div className="aspect-[16/9] border border-line bg-canvas-muted" aria-hidden="true" />;
   }

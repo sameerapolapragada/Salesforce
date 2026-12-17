@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { publicCoverSrc } from "@/lib/blog/cover";
 import { formatArticleDate, readingTimeLabel } from "@/lib/blog/format";
 import type { BlogCard } from "@/lib/repositories/blog";
 
 export function FeaturedArticle({ article }: { article: BlogCard }) {
-  const remote = article.cover_image_url?.startsWith("https://") ? article.cover_image_url : null;
+  const remote = publicCoverSrc(article.cover_image_url);
 
   return (
     <article className="grid items-center gap-8 border border-line bg-card p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:p-8">
