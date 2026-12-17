@@ -21,6 +21,10 @@ export function getBookingContactLink(): ContactLink | null {
   };
 }
 
+export function getGmailComposeUrl(email: string) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent("Salesforce Consulting Inquiry")}`;
+}
+
 export function getEmailContactLink(): ContactLink | null {
   if (!configured(siteConfig.email, siteConfig.placeholders.email)) return null;
 

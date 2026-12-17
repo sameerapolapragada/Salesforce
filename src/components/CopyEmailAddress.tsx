@@ -18,7 +18,7 @@ export function CopyEmailAddress({ email }: { email: string }) {
       <button
         type="button"
         className="inline-flex h-9 w-9 cursor-pointer items-center justify-center text-accent"
-        aria-label={copied ? "Email address copied" : "Copy email address"}
+        aria-label="Copy email address"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(email);
@@ -32,7 +32,7 @@ export function CopyEmailAddress({ email }: { email: string }) {
       </button>
       {copied ? (
         <p role="status" className="text-xs text-muted">
-          Copied
+          Email address copied.
         </p>
       ) : null}
     </div>

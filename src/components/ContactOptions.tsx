@@ -4,7 +4,7 @@ import { ConsultationBookButton } from "@/components/ConsultationBookButton";
 import { CopyEmailAddress } from "@/components/CopyEmailAddress";
 import { ProfileImage } from "@/components/ProfileImage";
 import { siteConfig } from "@/data/site";
-import { getEmailContactLink, getLinkedInContactLink } from "@/lib/contact-links";
+import { getEmailContactLink, getGmailComposeUrl, getLinkedInContactLink } from "@/lib/contact-links";
 
 function LinkedInIcon({ size = 20 }: { size?: number }) {
   return (
@@ -54,24 +54,18 @@ export function ContactOptions({ schedulingUrl }: { schedulingUrl: string | null
               Book a Consultation
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              Let&apos;s discuss your Salesforce requirements, business challenges and potential solutions in a complimentary discovery call.
+              Let&apos;s discuss your Salesforce requirements and explore the right solutions for your business.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink">
-              {["15 minutes", "Virtual meeting", "Complimentary"].map((detail) => (
-                <li key={detail} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
-                  {detail}
-                </li>
-              ))}
-            </ul>
             <div className="mt-6">
               <ConsultationBookButton
                 label="Schedule a Call"
                 schedulingUrl={schedulingUrl}
                 fallbackHref="#inquiry"
+                icon
+                externalIcon
               />
             </div>
-            <p className="mt-4 text-sm text-muted">No obligation. Just a conversation about your needs.</p>
+            <p className="mt-4 text-sm text-muted">Select a convenient time from my available appointments.</p>
           </div>
         </div>
       </section>
@@ -86,13 +80,20 @@ export function ContactOptions({ schedulingUrl }: { schedulingUrl: string | null
               Email Me
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              Prefer to share your requirements over email? Reach out for project inquiries, technical collaborations or professional opportunities.
+              Have a Salesforce requirement or a project in mind? Reach out directly to discuss your business needs.
             </p>
             {email ? (
               <>
                 <CopyEmailAddress email={siteConfig.email} />
-                <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Salesforce Consulting Inquiry")}`} className={`mt-5 inline-flex items-center px-5 py-3 text-sm font-medium transition-colors duration-200 ${outlineClass}`}>
+                <a
+                  href={getGmailComposeUrl(siteConfig.email)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-5 inline-flex items-center gap-2 px-5 py-3 text-sm font-medium transition-colors duration-200 ${outlineClass}`}
+                >
                   Send an Email
+                  <ExternalLink size={15} strokeWidth={1.5} aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </>
             ) : null}

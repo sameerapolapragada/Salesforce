@@ -11,7 +11,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Replace the placeholders in `src/data/site.ts` before publishing: domain, email, and booking URL. The portrait is `public/images/sameera-profile.webp`. Certification slots stay in `src/data/certifications.ts`. Service names and starting prices stay in `src/data/services.ts`.
+Replace the domain placeholder in `src/data/site.ts` before publishing. The portrait is `public/images/sameera-profile.webp`. The public email and Google Calendar booking link are already set. Certification slots stay in `src/data/certifications.ts`. Service names and starting prices stay in `src/data/services.ts`.
 
 Copy `.env.example` to `.env.local`. Leave values empty until the services below are configured. Do not commit `.env.local`.
 
@@ -133,7 +133,7 @@ order by created_at desc;
 
 ## Calendly consultations
 
-Set `CALENDLY_SCHEDULING_URL` to an `https://calendly.com/...` link, or put that same link in `bookingUrl` and set `placeholders.booking` to false. Every Book a Consult and Schedule a Call button uses that URL. The Calendly popup script loads on the first click. If no Calendly URL is configured, those buttons open the inquiry form instead.
+Set `NEXT_PUBLIC_GOOGLE_BOOKING_URL` to an `https://calendar.app.google/...` appointment page. Every Book a Consult and Schedule a Call button opens that page in a new tab. The same link in `bookingUrl` is used when the environment variable is empty. If neither value is a Google Calendar appointment link, those buttons open the inquiry form.
 
 Calendly can notify `POST /api/webhooks/calendly` for `invitee.created` and `invitee.canceled`. Create the subscription in Calendly, copy its signing key into `CALENDLY_WEBHOOK_SIGNING_KEY`, and subscribe only those two events. The handler checks the `Calendly-Webhook-Signature` header (`t` timestamp and `v1` HMAC) before it stores a row. The same invitee URL updates one booking. A later “scheduled” event does not reopen a cancelled booking. Scheduling does not add the person to the newsletter.
 

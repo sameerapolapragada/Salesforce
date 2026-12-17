@@ -11,16 +11,21 @@ export function isCalendlyUrl(value: string) {
   }
 }
 
-export function getSchedulingUrl() {
-  const candidates = [
-    process.env.CALENDLY_SCHEDULING_URL,
-    process.env.NEXT_PUBLIC_CALENDLY_SCHEDULING_URL,
-    siteConfig.placeholders.booking ? "" : siteConfig.bookingUrl,
-  ];
+export function isGoogleBookingUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "calendar.app.google" && url.pathname.length > 1;
+  } catch {
+    return false;
+  }
+}
 
-  for (const candidate of candidates) {
-    const url = candidate?.trim() ?? "";
-    if (isCalendlyUrl(url)) return url;
+export function getSchedulingUrl() {
+  const fromEnv = process.env.NEXT_PUBLIC_GOOGLE_BOOKING_URL?.trim() ?? "";
+  if (isGoogleBookingUrl(fromEnv)) return fromEnv;
+
+  if (!siteConfig.placeholders.booking && isGoogleBookingUrl(siteConfig.bookingUrl)) {
+    return siteConfig.bookingUrl;
   }
 
   return null;

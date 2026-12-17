@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createHmac } from "node:crypto";
-import { isCalendlyUrl } from "../src/lib/consultation.ts";
+import { isCalendlyUrl, isGoogleBookingUrl } from "../src/lib/consultation.ts";
+import { getGmailComposeUrl } from "../src/lib/contact-links.ts";
 import { parseCalendlyWebhook, verifyCalendlySignature } from "../src/lib/calendly.ts";
 import { createToken, decryptPayload, encryptPayload, hashToken, secretsMatch } from "../src/lib/security/tokens.ts";
 import { categorySlug, headingSlug, pageNumber, sanitizeSearch } from "../src/lib/blog/query.ts";
@@ -72,6 +73,13 @@ describe("calendly bookings", () => {
   it("accepts only Calendly scheduling URLs", () => {
     assert.equal(isCalendlyUrl("https://calendly.com/sameera/discovery"), true);
     assert.equal(isCalendlyUrl("https://example.com/book-consult"), false);
+    assert.equal(isGoogleBookingUrl("https://calendar.app.google/zdFy37eQV2Bnu88j6"), true);
+    assert.equal(isGoogleBookingUrl("https://example.com/book-consult"), false);
+    assert.equal(isGoogleBookingUrl("http://calendar.app.google/zdFy37eQV2Bnu88j6"), false);
+    assert.equal(
+      getGmailComposeUrl("sameerapolapragada@gmail.com"),
+      "https://mail.google.com/mail/?view=cm&fs=1&to=sameerapolapragada%40gmail.com&su=Salesforce%20Consulting%20Inquiry",
+    );
   });
 
   it("verifies the current Calendly signature and ignores newsletter enrollment", () => {

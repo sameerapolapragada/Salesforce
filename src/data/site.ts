@@ -5,14 +5,13 @@
  *
  * PLACEHOLDERS — replace these before publishing:
  * - url: production domain (currently example.com)
- * - email: inbox for the contact form and footer
+ * - email: professional address shown in Email Me. This is set.
  * - linkedInUrl: public LinkedIn profile. This is set.
- * - bookingUrl: calendar or scheduling link used by "Book a Consult"
- * - placeholders.booking: set to false once bookingUrl is a real Calendly link.
- *   CALENDLY_SCHEDULING_URL takes precedence. While neither is a Calendly
- *   URL, Book a Consult and Schedule a Call open the inquiry form.
- * - placeholders.email: while true, email actions stay hidden.
- *   Do not publish the placeholder address.
+ * - bookingUrl: Google Calendar appointment page used by Book a Consult
+ *   and Schedule a Call. NEXT_PUBLIC_GOOGLE_BOOKING_URL takes precedence.
+ *   While neither is an https://calendar.app.google link, those buttons
+ *   open the inquiry form.
+ * - placeholders.email: false once email is a real address.
  * - placeholders.linkedIn: false once linkedInUrl is a real profile.
  * - privacyUrl: path or URL of the privacy notice. Leave it empty until
  *   a notice exists. The contact form then shows the acknowledgment only.
@@ -29,10 +28,10 @@ export const siteConfig = {
   url: "https://example.com",
   description:
     "Sameera Polapragada is a Salesforce consultant with more than 10 years of experience delivering implementation, automation, integration, and reporting for financial services, public sector, and enterprise organizations.",
-  email: "hello@example.com",
+  email: "sameerapolapragada@gmail.com",
   linkedInUrl: "https://www.linkedin.com/in/sameerap2/",
   linkedInLabel: "LinkedIn",
-  bookingUrl: "https://example.com/book-consult",
+  bookingUrl: "https://calendar.app.google/zdFy37eQV2Bnu88j6",
   bookingLabel: "Book a Consult",
   trailblazerUrl: "",
   privacyUrl: "/privacy",
@@ -51,9 +50,9 @@ export const siteConfig = {
   },
   placeholders: {
     domain: true,
-    email: true,
+    email: false,
     linkedIn: false,
-    booking: true,
+    booking: false,
     profileImage: false,
   },
 } as const;
