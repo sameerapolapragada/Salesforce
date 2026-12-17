@@ -1,14 +1,12 @@
-import { Calendar } from "lucide-react";
 import Image from "next/image";
+import { ConsultationBookButton } from "@/components/ConsultationBookButton";
 import { Container } from "@/components/Container";
-import { PrimaryButton } from "@/components/PrimaryButton";
 import { SecondaryButton } from "@/components/SecondaryButton";
 import { homeHero } from "@/data/home";
 import { siteConfig } from "@/data/site";
-import { getConsultationLink } from "@/lib/consultation";
+import { getSchedulingUrl } from "@/lib/consultation";
 
 export function HeroSection() {
-  const consultation = getConsultationLink();
 
   return (
     <section className="pt-16 pb-16 md:pt-24 md:pb-24">
@@ -39,14 +37,12 @@ export function HeroSection() {
               <SecondaryButton href={homeHero.workHref} className="w-full sm:w-auto">
                 {homeHero.workLabel}
               </SecondaryButton>
-              <PrimaryButton
-                href={consultation.href}
-                external={consultation.external}
+              <ConsultationBookButton
+                label={siteConfig.bookingLabel}
+                schedulingUrl={getSchedulingUrl()}
+                icon
                 className="w-full sm:w-auto"
-                icon={<Calendar size={16} strokeWidth={1.5} />}
-              >
-                {siteConfig.bookingLabel}
-              </PrimaryButton>
+              />
             </div>
           </div>
 

@@ -1,16 +1,27 @@
 import { siteConfig } from "@/data/site";
-import { isExternalUrl } from "@/lib/cn";
 
-export function getConsultationLink() {
-  const configured = siteConfig.bookingUrl.trim();
-  const useConfiguredLink = configured.length > 0 && !siteConfig.placeholders.booking;
+export const inquiryFormHref = "/contact#inquiry";
 
-  if (!useConfiguredLink) {
-    return { href: "/contact", external: false };
+export function isCalendlyUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && (url.hostname === "calendly.com" || url.hostname.endsWith(".calendly.com"));
+  } catch {
+    return false;
+  }
+}
+
+export function getSchedulingUrl() {
+  const candidates = [
+    process.env.CALENDLY_SCHEDULING_URL,
+    process.env.NEXT_PUBLIC_CALENDLY_SCHEDULING_URL,
+    siteConfig.placeholders.booking ? "" : siteConfig.bookingUrl,
+  ];
+
+  for (const candidate of candidates) {
+    const url = candidate?.trim() ?? "";
+    if (isCalendlyUrl(url)) return url;
   }
 
-  return {
-    href: configured,
-    external: isExternalUrl(configured),
-  };
+  return null;
 }

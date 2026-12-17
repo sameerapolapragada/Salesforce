@@ -99,6 +99,10 @@ export function ContactForm({ initialService = "" }: { initialService?: string }
   }, [succeeded]);
 
   useEffect(() => {
+    if (window.location.hash === "#inquiry") setFocus("name");
+  }, [setFocus]);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const assign = (field: "utmSource" | "utmMedium" | "utmCampaign", key: string) => {
       const value = (params.get(key) ?? "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 80);
@@ -174,6 +178,7 @@ export function ContactForm({ initialService = "" }: { initialService?: string }
 
   return (
     <form
+      id="inquiry"
       onSubmit={handleSubmit(onSubmit)}
       noValidate
       aria-busy={isSubmitting}

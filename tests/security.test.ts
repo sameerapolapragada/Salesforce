@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { createHmac } from "node:crypto";
+import { isCalendlyUrl } from "../src/lib/consultation.ts";
+import { parseCalendlyWebhook, verifyCalendlySignature } from "../src/lib/calendly.ts";
 import { createToken, decryptPayload, encryptPayload, hashToken, secretsMatch } from "../src/lib/security/tokens.ts";
 import { categorySlug, headingSlug, pageNumber, sanitizeSearch } from "../src/lib/blog/query.ts";
 import { attributionSchema } from "../src/lib/security/validation.ts";
@@ -62,6 +65,41 @@ describe("attribution and inquiries", () => {
       sourcePage: "/contact",
     });
     assert.equal(parsed.success, true);
+  });
+});
+
+describe("calendly bookings", () => {
+  it("accepts only Calendly scheduling URLs", () => {
+    assert.equal(isCalendlyUrl("https://calendly.com/sameera/discovery"), true);
+    assert.equal(isCalendlyUrl("https://example.com/book-consult"), false);
+  });
+
+  it("verifies the current Calendly signature and ignores newsletter enrollment", () => {
+    process.env.CALENDLY_WEBHOOK_SIGNING_KEY = "signing-key";
+    const body = JSON.stringify({
+      event: "invitee.created",
+      payload: {
+        uri: "https://api.calendly.com/scheduled_events/evt/invitees/inv",
+        email: "reader@example.com",
+        name: "Ada Lovelace",
+        scheduled_event: {
+          start_time: "2026-12-20T15:00:00.000000Z",
+          end_time: "2026-12-20T15:15:00.000000Z",
+          location: { join_url: "https://meet.example.com/room" },
+        },
+      },
+    });
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const signature = createHmac("sha256", "signing-key").update(`${timestamp}.${body}`).digest("hex");
+    assert.equal(verifyCalendlySignature(body, `t=${timestamp},v1=${signature}`), true);
+    assert.equal(verifyCalendlySignature(body, "t=1,v1=aa"), false);
+
+    const booking = parseCalendlyWebhook(JSON.parse(body));
+    assert.equal(booking?.status, "scheduled");
+    assert.equal(booking?.meetingUrl, "https://meet.example.com/room");
+    assert.equal("newsletter" in (booking ?? {}), false);
+    assert.equal(parseCalendlyWebhook({ event: "invitee.canceled", payload: JSON.parse(body).payload })?.status, "cancelled");
+    assert.equal(parseCalendlyWebhook({ event: "routing_form_submission.created", payload: {} }), null);
   });
 });
 

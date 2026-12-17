@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Common = {
@@ -13,14 +13,15 @@ type AsLink = Common & {
   href: string;
   external?: boolean;
   type?: never;
-  onClick?: never;
+  onClick?: () => void;
+  disabled?: never;
 };
 
 type AsButton = Common & {
   href?: undefined;
   external?: never;
   type?: "button" | "submit";
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
 };
 
@@ -54,6 +55,7 @@ export function PrimaryButton(props: AsLink | AsButton) {
         <a
           href={props.href}
           className={className}
+          onClick={props.onClick}
           {...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {content}
@@ -62,7 +64,7 @@ export function PrimaryButton(props: AsLink | AsButton) {
     }
 
     return (
-      <Link href={props.href} className={className}>
+      <Link href={props.href} className={className} onClick={props.onClick}>
         {content}
       </Link>
     );

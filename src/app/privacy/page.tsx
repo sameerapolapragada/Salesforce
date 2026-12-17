@@ -1,5 +1,6 @@
 import { Container } from "@/components/Container";
 import { siteConfig } from "@/data/site";
+import { getEmailContactLink } from "@/lib/contact-links";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -40,9 +41,9 @@ export default function PrivacyPage() {
           </p>
           <h2 className="font-serif text-2xl">Retention, access, and deletion</h2>
           <p>
-            The site owner controls retention and deletion from the Supabase dashboard. Consent history is kept so an unsubscribed address is not silently added again. To ask for access or deletion, use the contact address published in the site configuration once the placeholder email is replaced.
+            The site owner controls retention and deletion from the Supabase dashboard. Consent history is kept so an unsubscribed address is not silently added again. To ask for access or deletion, use the contact form{getEmailContactLink() ? " or the published email address" : ""}.
           </p>
-          <p>Contact: {siteConfig.email}</p>
+          {getEmailContactLink() ? <p>Contact: {siteConfig.email}</p> : null}
         </div>
       </Container>
     </section>

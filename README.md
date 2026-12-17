@@ -131,6 +131,20 @@ where status in ('qualified', 'proposal_sent', 'consultation_scheduled')
 order by created_at desc;
 ```
 
+## Calendly consultations
+
+Set `CALENDLY_SCHEDULING_URL` to an `https://calendly.com/...` link, or put that same link in `bookingUrl` and set `placeholders.booking` to false. Every Book a Consult and Schedule a Call button uses that URL. The Calendly popup script loads on the first click. If no Calendly URL is configured, those buttons open the inquiry form instead.
+
+Calendly can notify `POST /api/webhooks/calendly` for `invitee.created` and `invitee.canceled`. Create the subscription in Calendly, copy its signing key into `CALENDLY_WEBHOOK_SIGNING_KEY`, and subscribe only those two events. The handler checks the `Calendly-Webhook-Signature` header (`t` timestamp and `v1` HMAC) before it stores a row. The same invitee URL updates one booking. A later “scheduled” event does not reopen a cancelled booking. Scheduling does not add the person to the newsletter.
+
+Until that signing key is set, the webhook answers with “not configured” and does not write. Add or update rows in `consultation_bookings` from the Supabase table editor. The migration that creates the table has not been applied to production.
+
+```sql
+select full_name, email, status, meeting_start, meeting_url
+from public.consultation_bookings
+order by created_at desc;
+```
+
 ## Resend and the email queue
 
 Verify the sending domain for `CONTACT_FROM_EMAIL` and `NEWSLETTER_FROM_EMAIL`. Create a webhook for `https://YOUR_DOMAIN/api/webhooks/resend` and set `RESEND_WEBHOOK_SECRET`. Events handled are `email.sent`, `email.delivered`, `email.bounced` (permanent bounces suppress), `email.complained`, `email.failed`, `email.suppressed`, `contact.updated` when unsubscribed, and `suppression.added`. A later delivery or a suppression removal does not reactivate anyone.

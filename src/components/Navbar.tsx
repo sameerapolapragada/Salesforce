@@ -1,14 +1,14 @@
 "use client";
 
-import { Calendar, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { PrimaryButton } from "@/components/PrimaryButton";
+import { ConsultationBookButton } from "@/components/ConsultationBookButton";
 import { containerClass } from "@/components/Container";
 import { SubscribeButton } from "@/components/subscription/SubscribeButton";
 import { navigation, siteConfig } from "@/data/site";
-import { cn, isExternalUrl } from "@/lib/cn";
+import { cn } from "@/lib/cn";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") {
@@ -18,7 +18,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Navbar() {
+export function Navbar({ schedulingUrl }: { schedulingUrl: string | null }) {
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const open = menuPath === pathname;
@@ -150,14 +150,12 @@ export function Navbar() {
           <div className="relative z-50 justify-self-end">
             <div className="hidden items-center gap-4 lg:flex">
               <SubscribeButton variant="nav" sourcePage={pathname} />
-              <PrimaryButton
-                href={siteConfig.bookingUrl}
-                external={isExternalUrl(siteConfig.bookingUrl)}
+              <ConsultationBookButton
+                label={siteConfig.bookingLabel}
+                schedulingUrl={schedulingUrl}
                 size="sm"
-                icon={<Calendar size={16} strokeWidth={1.5} />}
-              >
-                {siteConfig.bookingLabel}
-              </PrimaryButton>
+                icon
+              />
             </div>
             <button
               ref={buttonRef}
@@ -231,14 +229,13 @@ export function Navbar() {
                     className="px-1 py-1"
                     onPress={() => closeMenu(false)}
                   />
-                  <PrimaryButton
-                    href={siteConfig.bookingUrl}
-                    external={isExternalUrl(siteConfig.bookingUrl)}
+                  <ConsultationBookButton
+                    label={siteConfig.bookingLabel}
+                    schedulingUrl={schedulingUrl}
+                    icon
                     className="w-full"
-                    icon={<Calendar size={16} strokeWidth={1.5} />}
-                  >
-                    {siteConfig.bookingLabel}
-                  </PrimaryButton>
+                    onPress={() => closeMenu(false)}
+                  />
                 </div>
               </nav>
             </div>

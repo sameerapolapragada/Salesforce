@@ -7,7 +7,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { aboutContent, type AboutIcon } from "@/data/about";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/cn";
-import { getConsultationLink } from "@/lib/consultation";
 import { pageMetadata } from "@/lib/metadata";
 
 const icons: Record<AboutIcon, LucideIcon> = {
@@ -26,8 +25,6 @@ export const metadata = pageMetadata({
 });
 
 export default function AboutPage() {
-  const consultation = getConsultationLink();
-
   return (
     <>
       <section className="pt-16 pb-16 md:pt-24 md:pb-24">
@@ -45,9 +42,6 @@ export default function AboutPage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figcaption className="mt-4 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                Profile photograph placeholder
-              </figcaption>
             </figure>
 
             <div>
@@ -161,7 +155,6 @@ export default function AboutPage() {
       <ConsultationCTA
         title={aboutContent.ctaTitle}
         description=""
-        showPlaceholderNote={false}
         actions={[
           {
             href: "/projects",
@@ -169,11 +162,9 @@ export default function AboutPage() {
             variant: "secondary",
           },
           {
-            href: consultation.href,
             label: siteConfig.bookingLabel,
             variant: "primary",
-            external: consultation.external,
-            icon: "calendar",
+            booking: true,
           },
         ]}
       />

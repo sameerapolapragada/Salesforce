@@ -8,11 +8,11 @@
  * - email: inbox for the contact form and footer
  * - linkedInUrl: public LinkedIn profile
  * - bookingUrl: calendar or scheduling link used by "Book a Consult"
- * - placeholders.booking: set to false once bookingUrl is a real link.
- *   While it is true, Home and About send "Book a Consult" to /contact,
- *   and the contact page shows the option without a live link.
- * - placeholders.email and placeholders.linkedIn: while true, the contact
- *   page shows those options without a live link.
+ * - placeholders.booking: set to false once bookingUrl is a real Calendly link.
+ *   CALENDLY_SCHEDULING_URL takes precedence. While neither is a Calendly
+ *   URL, Book a Consult and Schedule a Call open the inquiry form.
+ * - placeholders.email and placeholders.linkedIn: while true, email and
+ *   LinkedIn actions stay hidden. Do not publish the placeholder values.
  * - privacyUrl: path or URL of the privacy notice. Leave it empty until
  *   a notice exists. The contact form then shows the acknowledgment only.
  * - trailblazerUrl: optional Trailblazer certification profile.
@@ -21,8 +21,7 @@
  *   with a real photograph and update the alt text.
  *   The current file is a neutral silhouette, not a portrait.
  *
- * The footer identifies the email and LinkedIn links as placeholders
- * while `placeholders` remains true.
+ * The public pages do not explain how to replace these values.
  */
 
 export const siteConfig = {

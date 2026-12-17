@@ -94,6 +94,19 @@ export type Database = {
         Returns: string;
       };
       unsubscribe_subscription: { Args: { p_token_hash: string }; Returns: string };
+      record_consultation_booking: {
+        Args: {
+          p_provider_booking_id: string;
+          p_email: string;
+          p_full_name: string;
+          p_status: string;
+          p_meeting_start: string | null;
+          p_meeting_end: string | null;
+          p_meeting_url: string;
+          p_service_interest: string;
+        };
+        Returns: string;
+      };
       create_consulting_inquiry: {
         Args: {
           p_email: string;

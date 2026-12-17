@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { SubscriptionProvider } from "@/components/subscription/SubscriptionProvider";
 import { siteConfig } from "@/data/site";
+import { getSchedulingUrl } from "@/lib/consultation";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -86,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SubscriptionProvider>
           <Suspense fallback={<header className="sticky top-0 z-50 h-[4.5rem] border-b border-line bg-canvas" />}>
-            <Navbar />
+            <Navbar schedulingUrl={getSchedulingUrl()} />
           </Suspense>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}

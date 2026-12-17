@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { SubscribeButton } from "@/components/subscription/SubscribeButton";
 import { navigation, siteConfig } from "@/data/site";
+import { getEmailContactLink, getLinkedInContactLink } from "@/lib/contact-links";
 
 async function getCurrentYear() {
   "use cache";
@@ -12,10 +13,8 @@ async function getCurrentYear() {
 
 export async function Footer() {
   const year = await getCurrentYear();
-  const placeholderNote =
-    siteConfig.placeholders.email || siteConfig.placeholders.linkedIn
-      ? "Email and LinkedIn are placeholders. Update them in the site configuration before publishing."
-      : null;
+  const email = getEmailContactLink();
+  const linkedIn = getLinkedInContactLink();
 
   return (
     <footer className="border-t border-line bg-canvas">
@@ -47,42 +46,37 @@ export async function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-              Contact
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              <li>
-                <a
-                  href={siteConfig.linkedInUrl}
-                  className="text-sm text-ink transition-colors duration-200 hover:text-accent"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {siteConfig.linkedInLabel}
-                  {siteConfig.placeholders.linkedIn ? (
-                    <span className="sr-only"> (placeholder profile)</span>
-                  ) : null}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-sm text-ink transition-colors duration-200 hover:text-accent"
-                >
-                  {siteConfig.email}
-                  {siteConfig.placeholders.email ? (
-                    <span className="sr-only"> (placeholder email address)</span>
-                  ) : null}
-                </a>
-              </li>
-            </ul>
-            {placeholderNote ? (
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted">
-                {placeholderNote}
+          {email || linkedIn ? (
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
+                Contact
               </p>
-            ) : null}
-          </div>
+              <ul className="mt-4 space-y-2.5">
+                {linkedIn ? (
+                  <li>
+                    <a
+                      href={linkedIn.href}
+                      className="text-sm text-ink transition-colors duration-200 hover:text-accent"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {linkedIn.label}
+                    </a>
+                  </li>
+                ) : null}
+                {email ? (
+                  <li>
+                    <a
+                      href={email.href}
+                      className="text-sm text-ink transition-colors duration-200 hover:text-accent"
+                    >
+                      {email.label}
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+          ) : null}
         </div>
 
         <p className="mt-14 border-t border-line pt-6 text-sm text-muted">

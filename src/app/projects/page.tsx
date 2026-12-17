@@ -5,7 +5,6 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
-import { getConsultationLink } from "@/lib/consultation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -16,8 +15,6 @@ export const metadata = pageMetadata({
 });
 
 export default function ProjectsPage() {
-  const consultation = getConsultationLink();
-
   return (
     <>
       <section className="pt-16 pb-8 md:pt-24">
@@ -54,14 +51,11 @@ export default function ProjectsPage() {
       <ConsultationCTA
         title="Looking for Salesforce expertise for your next project?"
         description=""
-        showPlaceholderNote={false}
         actions={[
           {
-            href: consultation.href,
             label: siteConfig.bookingLabel,
             variant: "primary",
-            external: consultation.external,
-            icon: "calendar",
+            booking: true,
           },
         ]}
       />

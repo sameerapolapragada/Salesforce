@@ -1,31 +1,12 @@
 import { Calendar, Mail } from "lucide-react";
-import type { ReactNode, SVGProps } from "react";
-import { contactOptions, reachOutReasons } from "@/data/contact";
-import {
-  getBookingContactLink,
-  getEmailContactLink,
-  getLinkedInContactLink,
-  type ContactLink,
-} from "@/lib/contact-links";
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { ConsultationBookButton } from "@/components/ConsultationBookButton";
+import { CopyEmailAddress } from "@/components/CopyEmailAddress";
+import { siteConfig } from "@/data/site";
+import { getEmailContactLink, getLinkedInContactLink } from "@/lib/contact-links";
 
-type LineIcon = (props: {
-  className?: string;
-  size?: number;
-  strokeWidth?: number;
-  "aria-hidden"?: SVGProps<SVGSVGElement>["aria-hidden"];
-}) => ReactNode;
-
-function LinkedInIcon({
-  className,
-  size = 20,
-  strokeWidth = 1.5,
-  "aria-hidden": ariaHidden = true,
-}: {
-  className?: string;
-  size?: number;
-  strokeWidth?: number;
-  "aria-hidden"?: SVGProps<SVGSVGElement>["aria-hidden"];
-}) {
+function LinkedInIcon({ size = 20 }: { size?: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -34,11 +15,10 @@ function LinkedInIcon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={strokeWidth}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden={ariaHidden}
-      className={className}
+      aria-hidden="true"
     >
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
       <rect width="4" height="12" x="2" y="9" />
@@ -47,65 +27,117 @@ function LinkedInIcon({
   );
 }
 
-const icons = {
-  calendar: Calendar,
-  mail: Mail,
-  linkedin: LinkedInIcon,
-} satisfies Record<(typeof contactOptions)[number]["icon"], LineIcon>;
-
-function linkFor(id: (typeof contactOptions)[number]["id"]): ContactLink | null {
-  if (id === "booking") return getBookingContactLink();
-  if (id === "email") return getEmailContactLink();
-  return getLinkedInContactLink();
+function IconTile({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-accent/10 text-accent">
+      {children}
+    </span>
+  );
 }
 
-export function ContactOptions() {
-  return (
-    <div>
-      <ul className="divide-y divide-line border-y border-line">
-        {contactOptions.map((option) => {
-          const Icon = icons[option.icon];
-          const link = linkFor(option.id);
+const outlineClass =
+  "border border-accent bg-transparent text-accent hover:bg-accent hover:text-white";
 
-          return (
-            <li key={option.id} className="flex gap-4 py-6">
-              <Icon
-                className="mt-1 shrink-0 text-accent"
-                size={20}
-                strokeWidth={1.5}
-                aria-hidden="true"
+export function ContactOptions({ schedulingUrl }: { schedulingUrl: string | null }) {
+  const email = getEmailContactLink();
+  const linkedIn = getLinkedInContactLink();
+
+  return (
+    <div className="border-y border-line">
+      <section className="py-10" aria-labelledby="book-consultation">
+        <div className="flex gap-4">
+          <IconTile>
+            <Calendar size={20} strokeWidth={1.5} aria-hidden="true" />
+          </IconTile>
+          <div>
+            <h2 id="book-consultation" className="font-serif text-2xl text-ink">
+              Book a Consultation
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              Let&apos;s discuss your Salesforce requirements, business challenges and potential solutions in a complimentary discovery call.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink">
+              {["15 minutes", "Virtual meeting", "Complimentary"].map((detail) => (
+                <li key={detail} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <ConsultationBookButton
+                label="Schedule a Call"
+                schedulingUrl={schedulingUrl}
+                fallbackHref="#inquiry"
+              />
+            </div>
+            <p className="mt-4 text-sm text-muted">No obligation. Just a conversation about your needs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-10" aria-labelledby="email-me">
+        <div className="flex gap-4">
+          <IconTile>
+            <Mail size={20} strokeWidth={1.5} aria-hidden="true" />
+          </IconTile>
+          <div>
+            <h2 id="email-me" className="font-serif text-2xl text-ink">
+              Email Me
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              Prefer to share your requirements over email? Reach out for project inquiries, technical collaborations or professional opportunities.
+            </p>
+            {email ? (
+              <>
+                <CopyEmailAddress email={siteConfig.email} />
+                <a href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("Salesforce Consulting Inquiry")}`} className={`mt-5 inline-flex items-center px-5 py-3 text-sm font-medium transition-colors duration-200 ${outlineClass}`}>
+                  Send an Email
+                </a>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-10" aria-labelledby="connect-linkedin">
+        <div className="flex gap-4">
+          <IconTile>
+            <LinkedInIcon />
+          </IconTile>
+          <div>
+            <h2 id="connect-linkedin" className="font-serif text-2xl text-ink">
+              Connect on LinkedIn
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              Follow my professional journey, explore Salesforce insights and connect with me for industry discussions and collaborations.
+            </p>
+            <div className="mt-5 flex items-center gap-3">
+              <Image
+                src={siteConfig.profileImage.src}
+                alt=""
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-full border border-line object-cover"
               />
               <div>
-                <h2 className="font-serif text-2xl text-ink">{option.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{option.description}</p>
-                {link ? (
-                  <a
-                    href={link.href}
-                    className="mt-3 inline-flex text-sm text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
-                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <p className="mt-3 text-xs leading-relaxed text-muted">{option.unavailable}</p>
-                )}
+                <p className="text-sm font-medium text-ink">{siteConfig.name}</p>
+                <p className="text-sm text-muted">Senior Salesforce Consultant</p>
               </div>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="mt-12">
-        <h2 className="font-serif text-2xl text-ink">Why Reach Out</h2>
-        <ul className="mt-5 space-y-3">
-          {reachOutReasons.map((reason) => (
-            <li key={reason} className="flex gap-3 text-sm leading-relaxed text-ink">
-              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-              {reason}
-            </li>
-          ))}
-        </ul>
-      </div>
+            </div>
+            {linkedIn ? (
+              <a
+                href={linkedIn.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-5 inline-flex items-center px-5 py-3 text-sm font-medium transition-colors duration-200 ${outlineClass}`}
+              >
+                View LinkedIn Profile
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

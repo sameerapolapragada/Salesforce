@@ -4,6 +4,7 @@ import { ContactOptions } from "@/components/ContactOptions";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { siteConfig } from "@/data/site";
+import { getSchedulingUrl } from "@/lib/consultation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -24,7 +25,7 @@ export default function ContactPage() {
           description={siteConfig.contact.lede}
         />
         <div className="mt-14 grid items-start gap-14 lg:mt-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          <ContactOptions />
+          <ContactOptions schedulingUrl={getSchedulingUrl()} />
           <Suspense fallback={<ContactForm />}>
             <ContactFormWithService />
           </Suspense>
