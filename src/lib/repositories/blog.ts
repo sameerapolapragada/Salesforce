@@ -1,3 +1,4 @@
+import { loadLocalArticles, localCategories } from "@/lib/blog/local-posts";
 import { categorySlug, PAGE_SIZE, sanitizeSearch } from "@/lib/blog/query";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -70,7 +71,7 @@ function asCard(value: unknown): BlogCard | null {
 
 export async function listCategories() {
   const supabase = createPublicClient();
-  if (!supabase) return [];
+  if (!supabase) return localCategories();
 
   const { data, error } = await supabase
     .from("blog_categories")
@@ -84,7 +85,7 @@ export async function listCategories() {
 
 export async function getFeaturedArticle() {
   const supabase = createPublicClient();
-  if (!supabase) return null;
+  if (!supabase) return loadLocalArticles().find((article) => article.is_featured) ?? null;
 
   const { data, error } = await publishedFilter(
     supabase.from("blog_posts").select(cardColumns).eq("is_featured", true),
@@ -102,9 +103,7 @@ export async function listArticles(options: { search?: string; category?: string
   const page = options.page && options.page > 0 ? options.page : 1;
   const search = sanitizeSearch(options.search);
   const category = categorySlug(options.category);
-  if (!supabase) {
-    return { articles: [] as BlogCard[], total: 0, page, search, category };
-  }
+  if (!supabase) return listLocalArticles({ search, category, page });
 
   let categoryId = "";
   if (category) {
@@ -137,7 +136,8 @@ export async function listArticles(options: { search?: string; category?: string
 
 export async function getPublishedArticle(slug: string) {
   const supabase = createPublicClient();
-  if (!supabase || !categorySlug(slug)) return null;
+  if (!categorySlug(slug)) return null;
+  if (!supabase) return loadLocalArticles().find((article) => article.slug === slug) ?? null;
 
   const { data, error } = await publishedFilter(
     supabase
@@ -166,16 +166,20 @@ export async function getPublishedArticle(slug: string) {
 
 export async function listRelatedArticles(article: BlogArticle) {
   const supabase = createPublicClient();
-  if (!supabase) return [];
+  if (!supabase) return rankRelated(article, loadLocalArticles());
 
   const { data } = await publishedFilter(supabase.from("blog_posts").select(cardColumns))
     .neq("id", article.id)
     .order("published_at", { ascending: false })
     .limit(12);
 
-  const cards = (data ?? []).map(asCard).filter((item): item is BlogCard => item !== null);
+  return rankRelated(article, (data ?? []).map(asCard).filter((item): item is BlogCard => item !== null));
+}
+
+function rankRelated(article: BlogArticle, cards: BlogCard[]) {
   const tags = new Set(article.tags.map((tag) => tag.toLowerCase()));
   return cards
+    .filter((item) => item.id !== article.id)
     .map((item) => {
       const shared = item.tags.filter((tag) => tags.has(tag.toLowerCase())).length;
       const sameCategory = item.category?.slug && item.category.slug === article.category?.slug ? 1 : 0;
@@ -187,9 +191,43 @@ export async function listRelatedArticles(article: BlogArticle) {
     .map((item) => item.item);
 }
 
+function listLocalArticles(options: { search: string; category: string; page: number }) {
+  let articles = loadLocalArticles();
+  if (!options.search && !options.category) {
+    articles = articles.filter((article) => !article.is_featured);
+  }
+  if (options.category) {
+    articles = articles.filter((article) => article.category?.slug === options.category);
+  }
+  if (options.search) {
+    const words = options.search.toLowerCase().split(" ").filter(Boolean);
+    articles = articles.filter((article) => {
+      const haystack = `${article.title} ${article.excerpt}`.toLowerCase();
+      return words.every((word) => haystack.includes(word));
+    });
+  }
+
+  const from = (options.page - 1) * PAGE_SIZE;
+  return {
+    articles: articles.slice(from, from + PAGE_SIZE),
+    total: articles.length,
+    page: options.page,
+    search: options.search,
+    category: options.category,
+  };
+}
+
 export async function listFeedArticles() {
   const supabase = createPublicClient();
-  if (!supabase) return [];
+  if (!supabase) {
+    return loadLocalArticles().map((article) => ({
+      title: article.title,
+      slug: article.slug,
+      excerpt: article.excerpt,
+      published_at: article.published_at,
+      updated_at: article.updated_at,
+    }));
+  }
 
   const { data, error } = await publishedFilter(
     supabase.from("blog_posts").select("title, slug, excerpt, published_at, updated_at"),
