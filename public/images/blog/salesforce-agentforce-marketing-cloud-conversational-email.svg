@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
-  <rect width="1200" height="675" fill="#FAF8F5"/>
-  <rect x="72" y="72" width="1056" height="531" fill="none" stroke="#E4E1DD"/>
-  <rect x="220" y="190" width="760" height="320" fill="#fff" stroke="#E4E1DD"/><path d="M220 190 L600 390 L980 190" fill="none" stroke="#165B60" stroke-width="8"/><rect x="300" y="430" width="220" height="16" fill="#E4E1DD"/>
-  <text x="96" y="620" fill="#165B60" font-family="Georgia, serif" font-size="28">Salesforce Insights</text>
-</svg>

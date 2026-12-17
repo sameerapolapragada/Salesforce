@@ -29,7 +29,7 @@ long_tail_keywords:
   - Two-way conversational email for customer engagement
 search_intent: Technology education and commercial investigation
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-agentforce-marketing-cloud-conversational-email.svg
+cover_image_url: /images/blog/salesforce-agentforce-marketing-cloud-conversational-email.jpg
 cover_image_alt: "Editorial illustration of an email thread connected to a simple journey path."
 related_service_id: general-inquiry
 related_articles:

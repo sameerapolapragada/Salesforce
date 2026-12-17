@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce S2S retirement migration checklist
 search_intent: Practical problem solving and migration planning
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-to-salesforce-retirement-migration-guide.svg
+cover_image_url: /images/blog/salesforce-to-salesforce-retirement-migration-guide.jpg
 cover_image_alt: "Editorial illustration of two cloud environments joined by a single integration path."
 related_service_id: salesforce-administration
 related_articles:

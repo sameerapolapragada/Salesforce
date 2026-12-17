@@ -1,4 +1,4 @@
-const LOCAL_COVER = /^\/images\/blog\/[a-z0-9-]+\.svg$/;
+const LOCAL_COVER = /^\/images\/blog\/[a-z0-9-]+\.(?:svg|jpe?g|png|webp)$/;
 
 export function publicCoverSrc(value: string | null | undefined) {
   if (!value) return null;

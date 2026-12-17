@@ -29,7 +29,7 @@ long_tail_keywords:
   - How to secure third-party MCP servers
 search_intent: Technical security education and enterprise risk management
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-guardian-mcp-security-ai-agents.svg
+cover_image_url: /images/blog/salesforce-guardian-mcp-security-ai-agents.jpg
 cover_image_alt: "Editorial illustration of a gateway between an agent and external tools, in ivory and dark teal."
 related_service_id: security-access-review
 related_articles:

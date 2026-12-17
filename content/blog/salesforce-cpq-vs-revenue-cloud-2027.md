@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce Revenue Cloud migration checklist
 search_intent: Commercial investigation and technology decision making
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-cpq-vs-revenue-cloud-2027.svg
+cover_image_url: /images/blog/salesforce-cpq-vs-revenue-cloud-2027.jpg
 cover_image_alt: "Editorial illustration of two side-by-side process panels on an ivory background."
 related_service_id: salesforce-administration
 related_articles:

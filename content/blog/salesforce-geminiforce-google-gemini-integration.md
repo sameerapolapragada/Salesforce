@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce Gemini AI business use cases
 search_intent: Informational and commercial investigation
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-geminiforce-google-gemini-integration.svg
+cover_image_url: /images/blog/salesforce-geminiforce-google-gemini-integration.jpg
 cover_image_alt: "Editorial illustration of connected CRM, collaboration, and analytics nodes on an ivory background."
 related_service_id: salesforce-administration
 related_articles:

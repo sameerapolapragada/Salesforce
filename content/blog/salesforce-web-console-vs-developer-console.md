@@ -29,7 +29,7 @@ long_tail_keywords:
   - Is Salesforce Developer Console being replaced
 search_intent: Technical education and product comparison
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-web-console-vs-developer-console.svg
+cover_image_url: /images/blog/salesforce-web-console-vs-developer-console.jpg
 cover_image_alt: "Editorial illustration of a browser window with abstract code lines, not a Salesforce product screenshot."
 related_service_id: general-inquiry
 related_articles:

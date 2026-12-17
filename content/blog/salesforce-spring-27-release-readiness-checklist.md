@@ -28,7 +28,7 @@ long_tail_keywords:
   - Salesforce release readiness checklist for administrators
 search_intent: Informational and practical implementation guidance
 reading_time_minutes: 5
-cover_image_url: /images/blog/salesforce-spring-27-release-readiness-checklist.svg
+cover_image_url: /images/blog/salesforce-spring-27-release-readiness-checklist.jpg
 cover_image_alt: "Editorial illustration of a release calendar and checklist on a warm ivory background with dark teal marks."
 related_service_id: salesforce-administration
 related_articles:

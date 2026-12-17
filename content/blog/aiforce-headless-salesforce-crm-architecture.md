@@ -29,7 +29,7 @@ long_tail_keywords:
   - Will AI replace traditional Salesforce interfaces
 search_intent: Technology discovery and architecture analysis
 reading_time_minutes: 4
-cover_image_url: /images/blog/aiforce-headless-salesforce-crm-architecture.svg
+cover_image_url: /images/blog/aiforce-headless-salesforce-crm-architecture.jpg
 cover_image_alt: "Editorial illustration of a central platform with several independent interface panels around it."
 related_service_id: salesforce-administration
 related_articles:

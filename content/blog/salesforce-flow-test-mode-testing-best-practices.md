@@ -29,7 +29,7 @@ long_tail_keywords:
   - How to prevent Salesforce Flow production failures
 search_intent: Technical implementation and troubleshooting
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-flow-test-mode-testing-best-practices.svg
+cover_image_url: /images/blog/salesforce-flow-test-mode-testing-best-practices.jpg
 cover_image_alt: "Editorial illustration of a decision diamond between two test paths on an ivory background."
 related_service_id: flow-automation
 related_articles:

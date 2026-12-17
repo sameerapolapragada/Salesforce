@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce Data 360 retriever evaluation metrics
 search_intent: Technical education and AI engineering
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-data-360-rag-evaluation-ai-accuracy.svg
+cover_image_url: /images/blog/salesforce-data-360-rag-evaluation-ai-accuracy.jpg
 cover_image_alt: "Editorial illustration of a question, retrieved documents, and a simple score panel."
 related_service_id: general-inquiry
 related_articles:

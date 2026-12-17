@@ -29,7 +29,7 @@ long_tail_keywords:
   - How to govern AI-generated code in regulated industries
 search_intent: Technical governance and risk management
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-ai-generated-code-governance.svg
+cover_image_url: /images/blog/salesforce-ai-generated-code-governance.jpg
 cover_image_alt: "Editorial illustration of a delivery pipeline with separate review, test, and approval stages."
 related_service_id: security-access-review
 related_articles:

@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce Flow security best practices
 search_intent: Technical education and security troubleshooting
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-flow-security-user-context-system-context.svg
+cover_image_url: /images/blog/salesforce-flow-security-user-context-system-context.jpg
 cover_image_alt: "Editorial illustration of a shield layered over an automation path, in ivory and dark teal."
 related_service_id: security-access-review
 related_articles:

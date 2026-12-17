@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce Agentforce architecture best practices
 search_intent: Technical education and enterprise architecture
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-agentforce-multi-agent-architecture.svg
+cover_image_url: /images/blog/salesforce-agentforce-multi-agent-architecture.jpg
 cover_image_alt: "Editorial illustration of a central node connected to several smaller agent nodes."
 related_service_id: flow-automation
 related_articles:

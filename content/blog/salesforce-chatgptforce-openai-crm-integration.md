@@ -29,7 +29,7 @@ long_tail_keywords:
   - Salesforce and OpenAI CRM partnership explained
 search_intent: Informational and emerging technology discovery
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-chatgptforce-openai-crm-integration.svg
+cover_image_url: /images/blog/salesforce-chatgptforce-openai-crm-integration.jpg
 cover_image_alt: "Editorial illustration of a conversation connected to CRM records, using ivory and dark teal."
 related_service_id: salesforce-administration
 related_articles:

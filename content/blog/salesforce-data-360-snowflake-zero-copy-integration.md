@@ -29,7 +29,7 @@ long_tail_keywords:
   - Snowflake Salesforce data integration architecture
 search_intent: Technical architecture and integration evaluation
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-data-360-snowflake-zero-copy-integration.svg
+cover_image_url: /images/blog/salesforce-data-360-snowflake-zero-copy-integration.jpg
 cover_image_alt: "Editorial illustration of two data stores with a dashed connection between them."
 related_service_id: general-inquiry
 related_articles:
