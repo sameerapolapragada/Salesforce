@@ -64,17 +64,18 @@ export default function HomePage() {
 
       <section className="border-t border-line py-16 md:py-28">
         <Container>
-          <div className="grid items-start gap-16 lg:grid-cols-2 lg:gap-20">
-            <FadeIn>
-              <div>
+          <div className="grid items-stretch gap-16 lg:grid-cols-2 lg:gap-20">
+            <FadeIn className="h-full">
+              <div className="flex h-full flex-col">
                 <SectionHeading
                   id="certifications-heading"
                   title="Salesforce Certifications"
+                  description="My Salesforce certifications validate my expertise and commitment to the platform."
                   size="compact"
                 />
-                <ul className="mt-8 space-y-4" aria-labelledby="certifications-heading">
+                <ul className="mt-8 flex flex-1 flex-col gap-4" aria-labelledby="certifications-heading">
                   {certifications.map((certification) => (
-                    <li key={certification.id}>
+                    <li key={certification.id} className="flex-1">
                       <CertificationBadge certification={certification} />
                     </li>
                   ))}
@@ -92,12 +93,17 @@ export default function HomePage() {
               </div>
             </FadeIn>
 
-            <FadeIn>
-              <div>
-                <SectionHeading id="cloud-heading" title="Cloud Expertise" size="compact" />
-                <ul className="mt-8 space-y-3" aria-labelledby="cloud-heading">
+            <FadeIn className="h-full">
+              <div className="flex h-full flex-col">
+                <SectionHeading
+                  id="cloud-heading"
+                  title="Cloud Expertise"
+                  description="Specialized experience across key Salesforce clouds and solutions."
+                  size="compact"
+                />
+                <ul className="mt-8 flex flex-1 flex-col gap-4" aria-labelledby="cloud-heading">
                   {cloudExpertise.map((area) => (
-                    <li key={area.id}>
+                    <li key={area.id} className="flex-1">
                       <ExpertiseCard area={area} />
                     </li>
                   ))}

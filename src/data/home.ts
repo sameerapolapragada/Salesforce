@@ -64,7 +64,7 @@ export const impactMetrics: ImpactMetric[] = [
 
 export const cloudExpertise: ExpertiseArea[] = [
   { id: "sales-cloud", title: "Sales Cloud", icon: "layers" },
-  { id: "service-cloud", title: "Service Cloud", icon: "lifebuoy" },
+  { id: "service-cloud", title: "Service Cloud", icon: "headset" },
   { id: "marketing-cloud", title: "Marketing Cloud", icon: "megaphone" },
   {
     id: "pardot",

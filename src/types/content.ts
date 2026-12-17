@@ -1,6 +1,7 @@
 export type ExpertiseIcon =
   | "layers"
   | "lifebuoy"
+  | "headset"
   | "chart"
   | "book"
   | "megaphone"
@@ -56,6 +57,7 @@ export type Service = {
 export type Certification = {
   id: string;
   name: string;
+  description: string;
   placeholder: boolean;
   image?: {
     src: string;

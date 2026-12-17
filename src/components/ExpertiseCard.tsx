@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Calculator,
+  Headset,
   Layers,
   LifeBuoy,
   LineChart,
@@ -13,6 +14,7 @@ import type { ExpertiseArea, ExpertiseIcon } from "@/types/content";
 const icons: Record<ExpertiseIcon, LucideIcon> = {
   layers: Layers,
   lifebuoy: LifeBuoy,
+  headset: Headset,
   chart: LineChart,
   book: BookOpen,
   megaphone: Megaphone,
@@ -26,8 +28,9 @@ export function ExpertiseCard({ area }: { area: ExpertiseArea }) {
   if (!area.description) {
     return (
       <article className="flex h-full items-center gap-4 border border-line bg-card px-5 py-4">
-        <Icon className="shrink-0 text-accent" size={20} strokeWidth={1.5} aria-hidden="true" />
-        <h3 className="font-serif text-lg leading-snug text-ink">{area.title}</h3>
+        <Icon className="shrink-0 text-accent" size={22} strokeWidth={1.5} aria-hidden="true" />
+        <span aria-hidden="true" className="h-8 w-px shrink-0 bg-line" />
+        <h3 className="min-w-0 font-serif text-lg leading-snug text-ink">{area.title}</h3>
       </article>
     );
   }
