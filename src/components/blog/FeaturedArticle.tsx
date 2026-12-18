@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArticleCover } from "@/components/blog/ArticleCover";
 import { publicCoverSrc } from "@/lib/blog/cover";
 import { formatArticleDate, readingTimeLabel } from "@/lib/blog/format";
 import type { BlogCard } from "@/lib/repositories/blog";
@@ -9,14 +10,14 @@ export function FeaturedArticle({ article }: { article: BlogCard }) {
   return (
     <article className="grid items-center gap-8 border border-line bg-card p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:p-8">
       {remote ? (
-        // eslint-disable-next-line @next/next/no-img-element -- Cover URLs come from the CMS and are not known at build time.
-        <img
+        <ArticleCover
           src={remote}
           alt={article.cover_image_alt || ""}
-          className="aspect-[16/10] w-full object-cover"
+          sizes="(min-width: 768px) 55vw, 100vw"
+          preload
         />
       ) : (
-        <div className="aspect-[16/10] bg-canvas-muted" aria-hidden="true" />
+        <div className="aspect-[16/9] border border-line bg-canvas-muted" aria-hidden="true" />
       )}
       <div>
         <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">

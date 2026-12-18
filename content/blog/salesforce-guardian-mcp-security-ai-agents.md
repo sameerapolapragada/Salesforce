@@ -29,8 +29,8 @@ long_tail_keywords:
   - How to secure third-party MCP servers
 search_intent: Technical security education and enterprise risk management
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-guardian-mcp-security-ai-agents.jpg
-cover_image_alt: "Editorial illustration of a gateway between an agent and external tools, in ivory and dark teal."
+cover_image_url: /images/blog/salesforce-guardian-mcp-security-ai-agents.webp
+cover_image_alt: "AI agent and external tools connected through a conceptual security gateway."
 related_service_id: security-access-review
 related_articles:
   - salesforce-agentforce-multi-agent-architecture
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-data-360-rag-evaluation-ai-accuracy
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Monitor MCP Server Configurations in Security Center (Beta)"
     organization: Salesforce
@@ -63,13 +64,13 @@ Salesforce MCP security, in the Winter '27 material, is a way to see and score t
 
 ## What is documented
 
-The Winter '27 release note "Monitor MCP Server Configurations in Security Center (Beta)" says Security Center includes an MCP Servers metric. It applies to Lightning Experience in Enterprise, Unlimited, and Developer editions with a Security Center license. The note says the metric is a pilot or beta service under Salesforce beta terms, and that it was available in mid-September 2026.
+The Help release note titled as a beta, including the edition list, the Security Center license, and the mid-September 2026 date, did not render on December 18, 2026. This article does not repeat those availability limits as facts.
 
 The metric is there to check risk scores, look for suspicious server URLs, and audit who configured a server and when. Changes are tracked when servers are added, removed, or modified. An All-Data view color-codes servers Low, Medium, or High. Opening the tool count shows tool-level detail.
 
 Salesforce's October 13, 2026 platform blog describes the same Low, Medium, or High score, scanned at registration and monitored for change, so admins can block high-risk servers. The November 17, 2026 admin post also calls MCP Security part of Security Center and currently in beta, and says scores are surfaced so admins can block threats before they reach agents. Trailhead's Winter '27 unit uses that same registration-scan description.
 
-Read the beta note and the blog together. The Help page is explicit that the metric is beta. A marketing sentence about blocking threats does not remove the beta label or your review.
+The platform blog says all features in that post are generally available unless otherwise noted, and it describes the score. The Help page that would confirm or remove a beta label did not render. Do not call the metric generally available, or beta, from this article. Review the server yourself either way.
 
 ## What the score is not
 
@@ -95,11 +96,11 @@ Re-check the Help label when you enable the metric. Beta terms can limit support
 
 ### Is the MCP Servers metric generally available?
 
-The Winter '27 Help note labels it beta or pilot and limits it to orgs with Security Center in specified editions. Confirm the license before you depend on it.
+Unknown. The platform blog describes the score and says features in that post are generally available unless noted. The Help note that would confirm a beta label, a license, or an edition list did not render. Confirm the screen in the org.
 
 ### Does a High score block the server by itself?
 
-The release note says you use the score to decide which integrations need review. It also shows who configured the server. Treat blocking as an administrator action you verify on the screen, not as an assumption.
+The platform blog says administrators can block high-risk servers and also uses the phrase "automatically." Those sentences are not the same instruction. Verify the control on the screen. Do not assume a score blocks a server.
 
 ### Is Guardian enough for regulated data?
 

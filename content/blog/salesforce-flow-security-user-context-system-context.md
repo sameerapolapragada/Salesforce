@@ -1,7 +1,7 @@
 ---
 title: "Salesforce Flow Security in Winter '27: Understanding User Context and System Context"
 slug: salesforce-flow-security-user-context-system-context
-excerpt: "How Salesforce Flow user context differs from system context with or without sharing, what the Winter '27 user-context option requires at API 68.0, and which Flow types do not offer that setting. Test the path as a restricted user."
+excerpt: "What Trailhead confirms about the Winter '27 Flow option User Context—Enforces User Permissions, and which API version claims were removed because Help did not render. Test the Flow as a restricted user in a sandbox."
 category: Security & Access
 tags:
   - Flow
@@ -12,7 +12,7 @@ tags:
   - Access
 author_name: Sameera Polapragada
 seo_title: "Salesforce Flow Security: User and System Contexts"
-seo_description: "Winter '27 lets some Flows enforce the running user's permissions. See which Flow types and API versions qualify, and where system context still applies."
+seo_description: "Trailhead documents a Flow option that keeps the running user's access. Test that option as a restricted user before you rely on the result."
 primary_keyword: Salesforce Flow security
 secondary_keywords:
   - Salesforce Flow user context
@@ -29,8 +29,8 @@ long_tail_keywords:
   - Salesforce Flow security best practices
 search_intent: Technical education and security troubleshooting
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-flow-security-user-context-system-context.jpg
-cover_image_alt: "Editorial illustration of a shield layered over an automation path, in ivory and dark teal."
+cover_image_url: /images/blog/salesforce-flow-security-user-context-system-context.webp
+cover_image_alt: "Separate user and system automation pathways with conceptual permission gates."
 related_service_id: security-access-review
 related_articles:
   - salesforce-flow-test-mode-testing-best-practices
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-ai-generated-code-governance
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Set Flow Run Context"
     organization: Salesforce
@@ -59,62 +60,50 @@ sources:
 
 Salesforce Flow security depends on the run context, because the same element can either honor the running user or ignore that user's object permissions. Before Winter '27, a Flow set to user context could still inherit system context from the Flow or Apex that called it. The running user then appeared to "have" access they did not have on a screen.
 
-Winter '27 adds a fourth choice for some Flows. It does not make every Flow type identical.
+Winter '27 adds an option Trailhead names User Context—Enforces User Permissions. Trailhead does not say every Flow type received it.
 
-## The four contexts
+## What Trailhead confirms
 
-Salesforce Help documents How to Run the Flow:
+Trailhead's Winter '27 architect module says that, previously, a Flow set to user context inherited system context when Apex or another Flow in system context called it. The new option is User Context—Enforces User Permissions. Trailhead's steps are: open the Flow, click Save, click Show Advanced, and under How to Run the Flow select that option. Trailhead says the Flow then runs with the running user's access and does not inherit the caller's elevated permissions.
 
-- User or System Context. The launch method decides.
-- User Context—Enforces User Permissions. The Flow uses the running user's access even when the caller is in system context. Help says this option is for screen Flows and autolaunched Flows on API version 68.0 or later.
-- System Context with Sharing. Record access follows org-wide defaults, roles, sharing rules, teams, and territories. Object permissions, field-level security, and other user permissions are not enforced.
-- System Context without Sharing. The Flow can access all data.
+The Help page that describes the other run-context choices, which Flow types offer the new option, and whether API 68.0 is required did not render on December 18, 2026. The Metadata API page that would confirm `runInMode` also returned 403. This article does not repeat those limits as facts. Open the Flow you intend to change and read the dropdown that is actually there. Do not assume a record-triggered, schedule-triggered, or platform-event Flow offers the new option.
 
-If the dropdown is missing, Help says you cannot change context for that Flow type. Do not assume a record-triggered Flow, a schedule-triggered Flow, or a platform-event Flow offers the new user-context option. Open that Flow and look.
+## What that option does not settle
 
-In Metadata API, the enforced user option is `runInMode` value `UserMode`, available in API 68.0 and later. `SystemModeWithSharing` and `SystemModeWithoutSharing` are the system values. The API version is stored on the Flow version. Saving a different Flow at 68.0 does not change this one.
-
-## What "enforced" covers
-
-Jennifer W. Lee's October 5, 2026 admin post describes the Winter '27 option as always running with the running user's object-level access and sharing rules, including when Apex or another Flow in system context is the caller. Trailhead's Winter '27 architect maintenance module uses the same boundary: the option exists so a Flow does not inherit elevated permissions.
-
-That is narrower than "the Flow is secure." A user with Modify All Data still passes a user-context check. A system-context Flow elsewhere in the transaction can still change the record after this Flow finishes. Field-level security matters on the system-context path because that path is documented as not honoring it.
+Trailhead says the new option uses the running user's access. It does not say a Flow is secure, and it does not describe field-level security for system context with sharing. A second Flow later in the same transaction can still change the record. The October 5, 2026 admin post that restated object access and sharing rules could not be retrieved on December 18, 2026, so this revision does not rely on it.
 
 ## A restricted-record example
 
-Suppose an autolaunched Flow updates Contact.Email when an Account is edited. A support user can edit the Account and cannot edit Contact email.
+Suppose an autolaunched Flow updates Contact.Email when an Account is edited. A support user can edit the Account and cannot edit Contact email. This is a hypothetical. It is not a log from an org.
 
-If the Flow runs in system context without sharing, the email can change even though the user cannot edit that field. If the Flow is a screen or autolaunched Flow on API 68.0 and is set to User Context—Enforces User Permissions, the update should fail or skip in line with that user's access. The should is the product claim. Prove it in a sandbox with that user, not with your own administrator login.
-
-This is an illustration, not a log from an org I administer.
+Do not predict that the email update fails, or that it succeeds, until you run the Flow as that user. The earlier version of this article said the update should fail on API 68.0. That API version was not in the Trailhead page that was read.
 
 ## Design choices
 
-Prefer the enforced user context when a person is the reason the record changes and the Flow type allows it. Use system context with sharing only when you can name the records that must move and the user who must not need access to all of them. System context without sharing is an administrative tool. Review it like code that uses "without sharing," and include it in [Flow tests](/blog/salesforce-flow-test-mode-testing-best-practices) and in [deployment review](/blog/salesforce-ai-generated-code-governance).
+Prefer the enforced user-context option when a person is the reason the record changes and the Flow offers the option. Treat system context as something you can name a reason for, the same way you would name a reason for an Apex class declared without sharing. Include the Flow in [deployment review](/blog/salesforce-ai-generated-code-governance). The [Flow testing](/blog/salesforce-flow-test-mode-testing-best-practices) article's setup steps were not re-verified on this audit date.
 
-Agents and external tools add another caller. A Flow that is safe for a sales user is not automatically safe when an agent runs it. See [MCP security](/blog/salesforce-guardian-mcp-security-ai-agents) for the extra trust boundary. Least privilege still means a permission set for the job, not a cloned administrator profile.
+Agents and external tools add another caller. A Flow that is appropriate for a sales user is not automatically appropriate when an agent runs it. See [MCP security](/blog/salesforce-guardian-mcp-security-ai-agents). Least privilege still means a permission set for the job.
 
 ## Mistakes that survive a demo
 
 - Testing only as an administrator.
 - Assuming every Flow type shows the new dropdown.
-- Leaving the Flow on an API version before 68.0 and expecting the new behavior.
-- Using system context without sharing because a fault was annoying.
-- Forgetting that system context with sharing still bypasses field-level security.
+- Assuming an API version that you have not checked on the Flow.
+- Using a broader context because a fault was annoying.
 
 ## Frequently asked questions
 
 ### Does Winter '27 change every Flow?
 
-No. Salesforce documents User Context—Enforces User Permissions for screen and autolaunched Flows on API 68.0 or later. Other types may not offer the dropdown.
+Trailhead documents one new option, User Context—Enforces User Permissions, so a Flow does not inherit a caller's system context. It does not say every Flow type gained that option. Look at the Flow in front of you.
 
 ### Does system context with sharing enforce field-level security?
 
-No. Help says it enforces record-level access and does not enforce object permissions or field-level access.
+This article does not answer that. The Help page that distinguished record access from field-level security did not render on December 18, 2026. Test the field with a user who cannot see it.
 
 ### Should user-context Flows still be tested?
 
-Yes. Context selects whose access is evaluated. It does not prove the permission set is correct. Run the Flow as the restricted user.
+Yes. Context selects whose access is evaluated. It does not prove the permission set is correct. Run the Flow as the restricted user and write down the result.
 
 ## References
 

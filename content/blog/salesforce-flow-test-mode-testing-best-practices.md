@@ -1,7 +1,7 @@
 ---
-title: "Salesforce Flow Test Mode: How to Prevent Automation Failures Before Deployment"
+title: "Salesforce Flow Test Mode: What Could Not Be Re-Verified"
 slug: salesforce-flow-test-mode-testing-best-practices
-excerpt: "What the Winter '27 Flow Test Mode beta covers for record-triggered and autolaunched Flows, how to save scenarios, mocks, and assertions, and why a passing Flow test is not proof of organization-wide regression safety."
+excerpt: "The September 29, 2026 Flow Test Mode post did not load on December 18, 2026. Beta scope, mocks, and coverage claims from that post are withdrawn. A passing test would not prove the org is safe."
 category: Flow & Automation
 tags:
   - Flow
@@ -11,8 +11,8 @@ tags:
   - Deployment
   - Quality
 author_name: Sameera Polapragada
-seo_title: "Salesforce Flow Test Mode: Testing Before You Deploy"
-seo_description: "Flow Test Mode beta adds a test workspace, saved scenarios, mocks, and coverage. Learn what it covers and what a passing test does not prove."
+seo_title: "Salesforce Flow Test Mode: Unverified Setup Claims"
+seo_description: "The Flow Test Mode post did not load on December 18, 2026. A saved scenario does not prove beta status or general availability inside an org."
 primary_keyword: Salesforce Flow testing
 secondary_keywords:
   - Salesforce Flow Test Mode
@@ -29,8 +29,8 @@ long_tail_keywords:
   - How to prevent Salesforce Flow production failures
 search_intent: Technical implementation and troubleshooting
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-flow-test-mode-testing-best-practices.jpg
-cover_image_alt: "Editorial illustration of a decision diamond between two test paths on an ivory background."
+cover_image_url: /images/blog/salesforce-flow-test-mode-testing-best-practices.webp
+cover_image_alt: "Salesforce automation flow examined with a magnifying glass and unresolved test indicators."
 related_service_id: flow-automation
 related_articles:
   - salesforce-flow-security-user-context-system-context
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-spring-27-release-readiness-checklist
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Flow Test Mode (Beta): The Future of Flow Testing"
     organization: Salesforce
@@ -53,25 +54,17 @@ sources:
     url: "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&language=en_US&type=5"
 ---
 
-Salesforce Flow testing matters because a Flow can update thousands of records with no Apex class in sight. Debug used to mean one manual run. A saved run with an expected result is a regression test. Those are different jobs, and Salesforce's September 29, 2026 admin post introduces Test Mode to put them in one beta workspace.
+Salesforce Flow testing matters because a Flow can update thousands of records with no Apex class in sight. A saved run with an expected result is a different job from one manual debug. The September 29, 2026 admin post that described Flow Test Mode returned HTTP 403 on December 18, 2026. This article does not repeat its beta toggle, supported Flow types, mocking behavior, or coverage claims. Do not enable a setting, or tell a team which Flow types are supported, from an earlier draft of this page.
 
-Test Mode is a beta. Opt in under Process Automation Settings with Enable Flow Test Mode (Beta). The post says the beta applies to record-triggered Flows and autolaunched Flows with no trigger. Screen Flows and scheduled Flows are described as the plan for when Test Mode launches more broadly, not as supported types in that beta. A target org also needs the beta enabled before you deploy a test to it.
+## What remains useful without that post
 
-## What the beta adds
-
-The Debug button is replaced by Test Mode. You run the Flow, then you can save the configuration: the triggering record, input variables, and mocked outputs. A saved run without assertions is a reusable manual scenario. Add expected results and Salesforce describes that scenario as a permanent regression test, with Apex test classes able to create isolated data.
-
-Two input changes are called out. You can type a 15- or 18-character ID when search is a poor way to find the record. You can supply primitive collections, such as a text collection, without editing the Flow. Mocking lets you substitute the output of a subflow or action, including an HTTP callout, so the rest of the Flow can be tested without calling the external system.
-
-Beginning in Winter '27, the same post says Test Mode can show how much of the Flow is covered by automated tests that have expected results, and the canvas highlights covered paths. Coverage is a map of elements you executed. It is not proof that every permission, bulk size, or downstream trigger behaved.
-
-The post also describes Agentforce drafting scenarios and isolated data. Some of that language is future tense ("will"). Confirm the control in your org before you tell a team that AI will generate the tests. I have not run this beta for a client, and this article does not report a test result.
+A regression test needs an input and an expected result. A debug run with no expected result is a demonstration. Those distinctions do not depend on Test Mode. They also do not prove that Salesforce shipped a beta, a coverage canvas, mocked callouts, or Agentforce-drafted scenarios. I have not run this feature, and this article does not report a test result.
 
 ## A hypothetical lead-assignment Flow
 
 Suppose a record-triggered Flow assigns a new lead. If Annual Revenue is at least one million and Country is United States, the owner becomes the Enterprise queue. Otherwise the owner becomes a round-robin user.
 
-A useful set of scenarios, once Test Mode is enabled:
+A useful set of scenarios, if a test feature is actually available in the org:
 
 1. Positive: revenue and country match. Assert the owner ID.
 2. Negative: country does not match. Assert the owner is not the Enterprise queue.
@@ -83,33 +76,33 @@ Write the assertion before you run the path. A green path with no expected owner
 
 ## What a passing test does not prove
 
-Passing these scenarios does not certify the org. Another Flow can overwrite the owner later in the same transaction. A permission set can change after the test. A sandbox copy can hide a production queue ID. Salesforce's own coverage view is per Flow, for tests that include expected results.
+Passing a scenario does not certify the org. Another Flow can overwrite the owner later in the same transaction. A permission set can change after the test. A sandbox copy can hide a production queue ID. A coverage percentage, if the product shows one, is not evidence that every other automation behaved. That last sentence is a recommendation. The unread post is not available to confirm what the product displays.
 
-Treat Test Mode as one gate in [release readiness](/blog/salesforce-spring-27-release-readiness-checklist) and in [code governance](/blog/salesforce-ai-generated-code-governance). Keep Apex tests, a restricted-user pass, and a named list of business scenarios.
+Keep Apex tests, a restricted-user pass, and a named list of business scenarios. See [release readiness](/blog/salesforce-spring-27-release-readiness-checklist) and [code governance](/blog/salesforce-ai-generated-code-governance).
+
+Write the scenario in the work item even when the product screen is unclear. Name the starting record, the user, the expected owner or fault, and the other automation that also touches the object. Run that list in a sandbox as the restricted user. A system administrator pass can hide a permission fault. One record can hide a limit that appears only when the transaction updates many rows. Store the result with the deployment. If the org later shows a coverage number, treat it as a map of elements you executed, and still keep the restricted-user run.
 
 ## Pre-deployment checklist
 
-- Confirm the beta is on in the source and the target.
-- Confirm the Flow type is record-triggered or autolaunched.
-- Save positive, negative, and permission scenarios.
+- Open the org and see whether a Flow test control exists. Do not follow a Setup path from the previous draft.
+- Save positive, negative, and permission scenarios in whatever form the org actually offers.
 - Add assertions for the fields the business promised.
-- Mock callouts. Do not mock the decision under test.
-- Re-run after you change an element the coverage highlight had marked.
-- Deploy only when the target understands the beta requirement.
+- Do not mock the decision under test.
+- Do not tell the team the feature is beta, or generally available, until you have read a Salesforce page that says so.
 
 ## Frequently asked questions
 
 ### Is Flow Test Mode generally available?
 
-The September 29, 2026 post calls it a beta you enable in Process Automation Settings. Screen and scheduled Flows were listed as a later plan.
+Unknown from this audit. The only source for the beta label could not be opened on December 18, 2026.
 
 ### Does coverage mean the Flow is safe?
 
-No. Coverage shows paths exercised by automated tests with expected results. It does not test every other automation in the transaction.
+A coverage number, if you see one, does not test every other automation in the transaction. The claim that Winter '27 highlights covered paths was not re-read.
 
 ### Do I still need Debug?
 
-Test Mode replaces the Debug button in this beta and keeps a manual run as the start of a saved scenario.
+Unknown. The claim that Test Mode replaces the Debug button was in the post that returned HTTP 403.
 
 ## References
 

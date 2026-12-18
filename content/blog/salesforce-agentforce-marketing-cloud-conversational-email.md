@@ -29,8 +29,8 @@ long_tail_keywords:
   - Two-way conversational email for customer engagement
 search_intent: Technology education and commercial investigation
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-agentforce-marketing-cloud-conversational-email.jpg
-cover_image_alt: "Editorial illustration of an email thread connected to a simple journey path."
+cover_image_url: /images/blog/salesforce-agentforce-marketing-cloud-conversational-email.webp
+cover_image_alt: "Two-way AI-assisted email communication connected to customer journeys and human support."
 related_service_id: general-inquiry
 related_articles:
   - salesforce-agentforce-multi-agent-architecture
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-chatgptforce-openai-crm-integration
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Conversational Marketing Platform"
     organization: Salesforce
@@ -61,15 +62,13 @@ sources:
     url: "https://www.salesforce.com/blog/conversational-email-strategies/"
 ---
 
-A marketing email is usually one message sent to many people, with a link and a hope that the next step is a click. Agentforce Marketing Cloud conversational email is the other shape. The customer replies, and a journey or an agent continues the thread. Salesforce's conversational marketing page says Conversational Email is generally available in Marketing Cloud Next. The February 17, 2026 Marketing Cloud Spring '26 post describes an agent that can handle a reply and loop in a person. The March 16, 2026 strategy post repeats that the feature is generally available in that release and recommends piloting one use case. Marketing Cloud Engagement+ has a documented setup path that shares sending domains and turns a sender profile into a conversational profile.
+A marketing email is usually one message sent to many people, with a link and a hope that the next step is a click. Agentforce Marketing Cloud conversational email is the other shape. The customer replies, and a journey or an agent continues the thread. Salesforce's conversational marketing page says Conversational Email is generally available in Marketing Cloud Next. The February 17, 2026 Marketing Cloud Spring '26 post describes an agent that can handle a reply and loop in a person. The March 16, 2026 strategy post repeats that the feature is generally available in that release and recommends piloting one use case. The Help pages for Engagement+ setup, sender profiles, and journey waits did not render on December 18, 2026. Do not follow setup steps from an earlier draft of this page until those Help articles can be read. Confirm the Marketing Cloud edition in the contract before you plan a journey.
 
 Marketing Cloud and Account Engagement are different products. A Pardot or Account Engagement program is not this feature. Do not turn on one and tell stakeholders the other is live.
 
 ## What one-way and two-way actually change
 
-A one-way campaign measures sends, opens, and clicks. A reply is often a support problem or a deliverability problem. A two-way design treats the reply as the next journey step. Help for Marketing Cloud Engagement+ describes a Flow path that sends the email, waits for a response, and can forward that response to an agent. The journey guidance says not to add a wait or a forward when the sender profile is already marked conversational, because the profile changes how the reply is handled.
-
-That is a product constraint, not a style tip. Read the journey you already have before you change the sender profile.
+A one-way campaign measures sends, opens, and clicks. A reply is often a support problem or a deliverability problem. A two-way design treats the reply as the next step. The journey-builder rule about omitting a wait or a forward on a conversational sender profile came from Help that did not render. Treat that rule as unconfirmed. Read the journey in the org before you change a sender profile.
 
 ## What you need before a reply is useful
 

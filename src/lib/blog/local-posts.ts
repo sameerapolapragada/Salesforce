@@ -5,6 +5,13 @@ import type { BlogArticle, BlogCategory } from "@/lib/repositories/blog";
 /** The day these articles were added to the public site. */
 const PUBLISHED_AT = "2026-12-17T08:22:00.000Z";
 
+function reviewedAt(value: unknown) {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return `${value}T12:00:00.000Z`;
+  }
+  return PUBLISHED_AT;
+}
+
 const CATEGORIES: BlogCategory[] = [
   { name: "Salesforce Administration", slug: "salesforce-administration", description: null },
   { name: "Flow & Automation", slug: "flow-automation", description: null },
@@ -95,7 +102,7 @@ function readArticles(): BlogArticle[] {
       author_name: String(data.author_name ?? "Sameera Polapragada"),
       seo_title: typeof data.seo_title === "string" ? data.seo_title : null,
       seo_description: typeof data.seo_description === "string" ? data.seo_description : null,
-      updated_at: PUBLISHED_AT,
+      updated_at: reviewedAt(data.last_reviewed),
       related_service_id: typeof data.related_service_id === "string" ? data.related_service_id : null,
     };
   });

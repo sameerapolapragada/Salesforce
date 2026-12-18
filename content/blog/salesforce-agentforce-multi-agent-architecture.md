@@ -1,7 +1,7 @@
 ---
 title: "Salesforce Agentforce Multi-Agent Architecture: How Enterprise AI Agents Work Together"
 slug: salesforce-agentforce-multi-agent-architecture
-excerpt: "What Salesforce made generally available for multi-agent solutions in Winter '27, where Agent Script and MCP tool exposure fit, and which orchestration patterns remain your design rather than a product feature. Test the handoff before you scale it."
+excerpt: "Which Agentforce multi-agent claims could not be re-read on December 18, 2026, and which handoff rules remain a design choice rather than a documented product feature. Confirm the feature in your own org."
 category: Agentforce & AI
 tags:
   - Agentforce
@@ -12,7 +12,7 @@ tags:
   - Automation
 author_name: Sameera Polapragada
 seo_title: "Salesforce Agentforce Architecture for Multiple Agents"
-seo_description: "Winter '27 made Agentforce multi-agent solutions generally available. Separate that fact from orchestration patterns you still have to design."
+seo_description: "The Winter '27 developer guide on multi-agent availability did not load. Keep handoff design separate from unverified product claims. Confirm it in your org."
 primary_keyword: Salesforce Agentforce architecture
 secondary_keywords:
   - Salesforce Agentforce multi-agent
@@ -29,8 +29,8 @@ long_tail_keywords:
   - Salesforce Agentforce architecture best practices
 search_intent: Technical education and enterprise architecture
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-agentforce-multi-agent-architecture.jpg
-cover_image_alt: "Editorial illustration of a central node connected to several smaller agent nodes."
+cover_image_url: /images/blog/salesforce-agentforce-multi-agent-architecture.webp
+cover_image_alt: "Conceptual network of specialized enterprise AI agents connected through an orchestration hub."
 related_service_id: flow-automation
 related_articles:
   - aiforce-headless-salesforce-crm-architecture
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-data-360-rag-evaluation-ai-accuracy
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "The Salesforce Developer's Guide to the Winter '27 Release"
     organization: Salesforce
@@ -53,7 +54,7 @@ sources:
     url: "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_security_center_mcp_servers.htm&release=264&type=5"
 ---
 
-Salesforce Agentforce architecture is the set of agents, instructions, actions, and data each agent is allowed to use. A multi-agent design splits that work. One agent qualifies a lead. Another answers a case. A third may only retrieve policy. Salesforce's developer guide to Winter '27, published October 5, 2026, says multi-agent solutions are generally available in that release, along with further Agent Script language features. It also says agents built with Agent Script Builder can be exposed as MCP tools, and that legacy agents need to be upgraded before that exposure works.
+Salesforce Agentforce architecture is the set of agents, instructions, actions, and data each agent is allowed to use. A multi-agent design splits that work. One agent qualifies a lead. Another answers a case. A third may only retrieve policy. That split is a design description. The October 5, 2026 developer guide that said multi-agent solutions are generally available, and that described Agent Script and MCP tool exposure, returned HTTP 403 on December 18, 2026. This article does not call multi-agent solutions generally available.
 
 General availability of multi-agent solutions does not mean Salesforce ships a finished sales-and-service pair for your org. You still decide the responsibilities.
 
@@ -65,9 +66,7 @@ The following split is a conceptual pattern, not a Salesforce feature name. A sa
 
 ## What Winter '27 actually added
 
-The developer guide says Agent Script gained language features so more logic can live in the script without an extra action or a prompt workaround. It points to an open-source Agent Script repository for the grammar and linter. Deployment of the agent definition, version, authoring bundle, and Apex action class is described for orgs on API version 68.0. Until production is on that version, the guide says to keep the previous metadata types when deploying from a Winter '27 sandbox.
-
-Exposing an agent as an MCP tool is limited to agents built in Agent Script Builder. The agent's required inputs become the tool schema. That is a precise constraint. A diagram that shows every agent calling every other agent is not supported by that sentence.
+Agent Script language features, the open-source grammar, API version 68.0 deployment, and the Agent Script Builder limit on MCP tools were in that same unread guide. They are withdrawn until the page can be read. A diagram that shows every agent calling every other agent is a picture, not a documented product behavior.
 
 ## A hypothetical handoff
 
@@ -81,15 +80,17 @@ Give each agent the minimum objects and actions. Log the agent identity on the r
 
 Monitor answers you can grade. A fluent handoff can still cite the wrong policy.
 
+Record which agent made the change, which action it called, and which person approved a refund, a discount, or an outbound email. Those records are a design requirement you can implement with the tools already in the org. They do not depend on the unread developer guide. If a second agent does not respond, decide the message the person sees and the record state you keep. Test that timeout with a restricted user before you add another agent to the path.
+
 ## Frequently asked questions
 
 ### Are multi-agent solutions generally available?
 
-Salesforce's October 5, 2026 developer guide says Winter '27 makes multi-agent solutions generally available. Confirm the feature in your org's release.
+This article cannot answer that. The developer guide cited for general availability did not load on December 18, 2026. Check the feature in your org and in documentation you can open.
 
 ### Can any agent be an MCP tool?
 
-The same guide says only agents built with Agent Script Builder can be exposed that way, after legacy agents are upgraded.
+The constraint that only Agent Script Builder agents can be exposed was in the same unread guide. Do not repeat it as a verified limit.
 
 ### Is a supervisor agent a Salesforce feature?
 

@@ -29,14 +29,15 @@ long_tail_keywords:
   - Salesforce S2S retirement migration checklist
 search_intent: Practical problem solving and migration planning
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-to-salesforce-retirement-migration-guide.jpg
-cover_image_alt: "Editorial illustration of two cloud environments joined by a single integration path."
+cover_image_url: /images/blog/salesforce-to-salesforce-retirement-migration-guide.webp
+cover_image_alt: "Legacy cloud integration transitioning to modern data synchronization and migration pathways."
 related_service_id: salesforce-administration
 related_articles:
   - salesforce-spring-27-release-readiness-checklist
   - salesforce-data-360-snowflake-zero-copy-integration
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Salesforce-to-Salesforce Retirement"
     organization: Salesforce
@@ -62,15 +63,11 @@ sources:
 
 Salesforce-to-Salesforce is a specific Classic feature that shares records with another Salesforce org, often a partner, and accepts updates to those shared records. It is not a general name for every integration between two orgs. A REST call, a middleware flow, or a [Snowflake share](/blog/salesforce-data-360-snowflake-zero-copy-integration) can move Salesforce data and still have nothing to do with this product.
 
-Salesforce Help, updated November 22, 2026, says the product will be fully retired in the Spring '27 release and will no longer function. The retirement list dated December 14, 2026 places that event in February 2027, on the release upgrade rather than on a single calendar day for every org. Confirm your instance on Salesforce Trust as part of [Spring '27 readiness](/blog/salesforce-spring-27-release-readiness-checklist).
+Salesforce's architecture blog says Salesforce retires Salesforce-to-Salesforce with the Spring '27 release and that you should look up the instance upgrade date on Salesforce Trust and finish the production cutover several weeks earlier. The Help pages that previously supplied the Spring '26 and Summer '26 phase dates, the edition list, and a February 2027 label did not render on December 18, 2026. Do not treat those phases as confirmed until you can read the Help retirement article. Confirm the instance date as part of [Spring '27 readiness](/blog/salesforce-spring-27-release-readiness-checklist).
 
-## The verified timeline
+## What the architecture article does confirm
 
-1. Spring '26: new orgs could no longer enable Salesforce-to-Salesforce. Orgs that already had it enabled could keep using it.
-2. After Summer '26: no bug fixes or enhancements. Support cases were still allowed.
-3. Spring '27: full retirement in all orgs.
-
-The release update says the change applies to Salesforce Classic, not Lightning as the product surface, in Contact Manager, Group, Professional, Enterprise, Performance, Unlimited, and Developer editions. If you only live in Lightning, still search Setup. A Classic feature can remain enabled underneath.
+Salesforce-to-Salesforce is a declarative feature that shares records between two Salesforce orgs. Retiring it does not retire every integration between orgs. The same article says no single replacement copies S2S exactly, and it sorts the options into a partner-facing path or a platform integration. If you only live in Lightning, still search Setup. A Classic feature can remain enabled underneath.
 
 ## Find what will break
 

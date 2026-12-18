@@ -29,8 +29,8 @@ long_tail_keywords:
   - Will AI replace traditional Salesforce interfaces
 search_intent: Technology discovery and architecture analysis
 reading_time_minutes: 4
-cover_image_url: /images/blog/aiforce-headless-salesforce-crm-architecture.jpg
-cover_image_alt: "Editorial illustration of a central platform with several independent interface panels around it."
+cover_image_url: /images/blog/aiforce-headless-salesforce-crm-architecture.webp
+cover_image_alt: "Central CRM platform connected to conversational, desktop, voice and mobile interfaces."
 related_service_id: salesforce-administration
 related_articles:
   - salesforce-chatgptforce-openai-crm-integration
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-agentforce-multi-agent-architecture
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Salesforce Expands AIforce"
     organization: Salesforce

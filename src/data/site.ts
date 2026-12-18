@@ -4,7 +4,9 @@
  * Personal contact details and consultation availability live in this file.
  *
  * PLACEHOLDERS — replace these before publishing:
- * - url: production domain (currently example.com)
+ * - url: canonical non-www production origin. NEXT_PUBLIC_SITE_URL must match.
+ *   npm run site:validate rejects a missing, invalid, www, or placeholder origin.
+ *   A configured origin does not prove DNS, hosting, or a certificate.
  * - email: professional address shown in Email Me. This is set.
  * - linkedInUrl: public LinkedIn profile. This is set.
  * - bookingUrl: Google Calendar appointment page used by Book a Consult
@@ -25,7 +27,7 @@
 export const siteConfig = {
   name: "Sameera Polapragada",
   role: "Salesforce Consultant",
-  url: "https://example.com",
+  url: "https://sameerapolapragada.com",
   description:
     "Sameera Polapragada is a Salesforce consultant with more than 10 years of experience delivering implementation, automation, integration, and reporting for financial services, public sector, and enterprise organizations.",
   email: "sameerapolapragada@gmail.com",

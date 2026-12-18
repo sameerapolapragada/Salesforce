@@ -29,8 +29,8 @@ long_tail_keywords:
   - Salesforce and OpenAI CRM partnership explained
 search_intent: Informational and emerging technology discovery
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-chatgptforce-openai-crm-integration.jpg
-cover_image_alt: "Editorial illustration of a conversation connected to CRM records, using ivory and dark teal."
+cover_image_url: /images/blog/salesforce-chatgptforce-openai-crm-integration.webp
+cover_image_alt: "Conceptual conversational AI assistant connected to CRM records and workflows."
 related_service_id: salesforce-administration
 related_articles:
   - salesforce-geminiforce-google-gemini-integration
@@ -39,6 +39,7 @@ related_articles:
   - salesforce-guardian-mcp-security-ai-agents
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Salesforce and OpenAI Introduce ChatGPTforce"
     organization: Salesforce

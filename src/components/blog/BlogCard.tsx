@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArticleCover } from "@/components/blog/ArticleCover";
 import { publicCoverSrc } from "@/lib/blog/cover";
 import { formatArticleDate, readingTimeLabel } from "@/lib/blog/format";
 import type { BlogCard as BlogCardData } from "@/lib/repositories/blog";
@@ -10,11 +11,10 @@ function Cover({ article }: { article: BlogCardData }) {
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- Cover URLs come from the CMS and are not known at build time.
-    <img
+    <ArticleCover
       src={remote}
       alt={article.cover_image_alt || ""}
-      className="aspect-[16/9] w-full border border-line object-cover"
+      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
     />
   );
 }

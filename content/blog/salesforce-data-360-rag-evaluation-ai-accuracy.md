@@ -1,7 +1,7 @@
 ---
 title: "Salesforce Data 360 RAG Evaluation: How to Measure AI Accuracy and Retrieval Quality"
 slug: salesforce-data-360-rag-evaluation-ai-accuracy
-excerpt: "How Retriever Playground and Data 360 quality metrics score retrieval separately from the written answer, how to build a small service test set, and why this article does not report a benchmark result. No score in the article was measured."
+excerpt: "How to judge whether a retriever fetched the right passage before you grade the written answer. Salesforce metric names that could not be re-read are omitted. No score in this article was measured in a tenant."
 category: Agentforce & AI
 tags:
   - Data 360
@@ -12,7 +12,7 @@ tags:
   - Accuracy
 author_name: Sameera Polapragada
 seo_title: "Salesforce Data 360 RAG Evaluation: A Practical Guide"
-seo_description: "Measure retriever context precision and faithfulness in Data 360 before you judge the agent's answer. These metrics are not a finished accuracy score."
+seo_description: "Judge whether the retriever fetched the right passage before you grade the written answer. Unread Salesforce metric names are omitted from this page."
 primary_keyword: Salesforce RAG evaluation
 secondary_keywords:
   - Salesforce Data 360 RAG
@@ -29,8 +29,8 @@ long_tail_keywords:
   - Salesforce Data 360 retriever evaluation metrics
 search_intent: Technical education and AI engineering
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-data-360-rag-evaluation-ai-accuracy.jpg
-cover_image_alt: "Editorial illustration of a question, retrieved documents, and a simple score panel."
+cover_image_url: /images/blog/salesforce-data-360-rag-evaluation-ai-accuracy.webp
+cover_image_alt: "Conceptual retrieval-augmented generation pipeline showing document retrieval, grounded responses and evaluation."
 related_service_id: general-inquiry
 related_articles:
   - salesforce-data-360-snowflake-zero-copy-integration
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-guardian-mcp-security-ai-agents
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "The Salesforce Developer's Guide to the Winter '27 Release"
     organization: Salesforce
@@ -55,15 +56,13 @@ sources:
 
 Retrieval-augmented generation answers a question from documents you supply, then asks a model to write from those documents. Salesforce RAG evaluation is the habit of scoring the search and the sentence separately. A fluent answer can still cite the wrong article. A correct article can still be summarized badly.
 
-Salesforce's developer guide to Winter '27, published October 5, 2026, describes Retriever Playground Advanced Mode. You provide a question and a reference answer. The playground reports context precision, retrieval response time, and the chunks that came back. Context precision, in that description, reflects whether relevant chunks rank above irrelevant ones. The same release stores quality rows in the data model object `ssot__AiRetrieverQualityMetric__dlm`, including context precision, answer relevancy, faithfulness, the user utterance, and the retrieved context IDs. The guide shows a query that averages those scores for the last seven days by retriever API name.
-
-Those names are Salesforce fields. Research papers use similar words with different formulas. Do not treat a blog's faithfulness definition as the Data 360 calculation unless Help says so.
+The October 5, 2026 developer guide that named Retriever Playground Advanced Mode, context precision, and the data model object `ssot__AiRetrieverQualityMetric__dlm` returned HTTP 403 on December 18, 2026. The Help page on retriever billing did not render. This article does not repeat those field names, metrics, or credit rules. Research papers use words such as faithfulness with their own formulas. Those papers are not evidence of a Salesforce field.
 
 ## Why the split matters
 
 Retrieval answers "did we fetch the right passages?" Generation answers "did the model stay inside them?" If you only read the final email, you cannot tell which half failed. An agent that misses the return policy will keep missing it until the knowledge article or the retriever changes. An agent that fetches the policy and then invents a 90-day window has a grounding problem.
 
-Testing consumes credits. Salesforce documents billing considerations for retriever tests. Run a small set on purpose. This article does not report an experiment. No score below is a result from a tenant.
+This article does not report an experiment. No score below is a result from a tenant. Do not assume a test consumes credits, or that it is free, until you have read the billing page.
 
 ## A hypothetical service set
 
@@ -80,11 +79,11 @@ Outdated articles fail both columns. If the policy changed and the index did not
 ## A workflow you can repeat
 
 1. Write questions from real cases, with the source article named.
-2. Run them in Retriever Playground Advanced Mode when that feature is in the org.
-3. Record context precision and the chunk list. If the right article is missing, stop. Do not grade the sentence.
-4. Read faithfulness and answer relevancy on the rows that retrieved the right context.
+2. Run them in the retriever tool your org actually shows. Do not require Advanced Mode until you have read the guide.
+3. If the right article is missing from the chunks, stop. Do not grade the sentence.
+4. Read the answer against the chunk. Do not cite Salesforce field names for faithfulness or answer relevancy from this article.
 5. Send failures to the article owner or the retriever filter, not to a prompt that says "be more accurate."
-6. Query `ssot__AiRetrieverQualityMetric__dlm` on a schedule only after you know the fields match your org. Names can change. Check the object before you build a dashboard.
+6. Do not build a dashboard on `ssot__AiRetrieverQualityMetric__dlm` from this article. The object name was not re-read.
 
 [Agent design](/blog/salesforce-agentforce-multi-agent-architecture) decides which retriever an agent may call. [Tool security](/blog/salesforce-guardian-mcp-security-ai-agents) decides which external server may join the conversation. A high faithfulness score does not authorize a tool.
 

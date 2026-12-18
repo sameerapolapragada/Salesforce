@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleContent } from "@/components/blog/ArticleContent";
+import { ArticleCover } from "@/components/blog/ArticleCover";
 import { ProfileImage } from "@/components/ProfileImage";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
 import { ShareArticle } from "@/components/blog/ShareArticle";
@@ -15,7 +16,7 @@ import { siteConfig } from "@/data/site";
 import { formatArticleDate, readingTimeLabel } from "@/lib/blog/format";
 import { getPublishedArticle, listRelatedArticles } from "@/lib/repositories/blog";
 import { publicCoverSrc } from "@/lib/blog/cover";
-import { absoluteUrl } from "@/lib/site-url";
+import { absoluteUrl, siteUrl } from "@/lib/site-url";
 
 type ArticleRouteProps = { params: Promise<{ slug: string }> };
 
@@ -42,6 +43,14 @@ export async function generateMetadata({ params }: ArticleRouteProps): Promise<M
       modifiedTime: article.updated_at,
       images: publicCoverSrc(article.cover_image_url)
         ? [{ url: article.cover_image_url?.startsWith("https://") ? article.cover_image_url : absoluteUrl(article.cover_image_url ?? "") }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: publicCoverSrc(article.cover_image_url)
+        ? [article.cover_image_url?.startsWith("https://") ? article.cover_image_url : absoluteUrl(article.cover_image_url ?? "")]
         : undefined,
     },
   };
@@ -73,9 +82,9 @@ async function ArticleBody({ params }: ArticleRouteProps) {
       description: article.excerpt,
       datePublished: article.published_at,
       dateModified: article.updated_at,
-      author: { "@type": "Person", name: article.author_name },
+      author: { "@type": "Person", name: article.author_name, url: siteUrl() },
       mainEntityOfPage: url,
-      image: cover ?? undefined,
+      image: cover ? absoluteUrl(cover) : undefined,
     },
     {
       "@context": "https://schema.org",
@@ -124,8 +133,13 @@ async function ArticleBody({ params }: ArticleRouteProps) {
           </p>
         </div>
         {cover ? (
-          // eslint-disable-next-line @next/next/no-img-element -- Cover URLs come from the CMS and are not known at build time.
-          <img src={cover} alt={article.cover_image_alt || ""} className="mt-8 aspect-[16/9] w-full border border-line object-contain bg-canvas-muted" />
+          <ArticleCover
+            src={cover}
+            alt={article.cover_image_alt || ""}
+            sizes="(min-width: 768px) 720px, 100vw"
+            preload
+            className="mt-10"
+          />
         ) : null}
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">

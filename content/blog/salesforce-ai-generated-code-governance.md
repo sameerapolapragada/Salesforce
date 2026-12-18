@@ -29,8 +29,8 @@ long_tail_keywords:
   - How to govern AI-generated code in regulated industries
 search_intent: Technical governance and risk management
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-ai-generated-code-governance.jpg
-cover_image_alt: "Editorial illustration of a delivery pipeline with separate review, test, and approval stages."
+cover_image_url: /images/blog/salesforce-ai-generated-code-governance.webp
+cover_image_alt: "Software delivery pipeline with code analysis, testing, security and human approval checkpoints."
 related_service_id: security-access-review
 related_articles:
   - salesforce-flow-security-user-context-system-context
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-guardian-mcp-security-ai-agents
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Set Flow Run Context"
     organization: Salesforce

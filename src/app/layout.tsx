@@ -68,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@type": "ProfessionalService",
     name: siteConfig.name,
     description: siteConfig.description,
-    url: siteConfig.url,
+    url: siteUrl(),
     jobTitle: siteConfig.role,
   };
 

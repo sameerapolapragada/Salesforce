@@ -29,14 +29,15 @@ long_tail_keywords:
   - Salesforce Revenue Cloud migration checklist
 search_intent: Commercial investigation and technology decision making
 reading_time_minutes: 4
-cover_image_url: /images/blog/salesforce-cpq-vs-revenue-cloud-2027.jpg
-cover_image_alt: "Editorial illustration of two side-by-side process panels on an ivory background."
+cover_image_url: /images/blog/salesforce-cpq-vs-revenue-cloud-2027.webp
+cover_image_alt: "Comparison of product quoting and connected revenue lifecycle processes."
 related_service_id: salesforce-administration
 related_articles:
   - salesforce-spring-27-release-readiness-checklist
   - salesforce-data-360-snowflake-zero-copy-integration
 is_featured: false
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Salesforce CPQ Not End of Life: What End of Sales Means"
     organization: Salesforce

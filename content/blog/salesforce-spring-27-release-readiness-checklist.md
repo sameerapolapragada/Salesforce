@@ -1,7 +1,7 @@
 ---
 title: "Salesforce Spring '27 Release: The Complete Readiness Checklist for Administrators"
 slug: salesforce-spring-27-release-readiness-checklist
-excerpt: "A practical Spring '27 readiness checklist for administrators. It covers the pre-release org, sandbox preview dates, release notes, release updates, Flow and integration testing, permissions review, and how to communicate the production windows. Unannounced features are omitted."
+excerpt: "A Spring '27 checklist for administrators. Use your own instance date on Salesforce Trust, review release updates after preview, and test Flows, permissions, and integrations. Features that are not in the release notes are omitted."
 category: Salesforce Administration
 tags:
   - Salesforce release
@@ -12,7 +12,7 @@ tags:
   - Administration
 author_name: Sameera Polapragada
 seo_title: "Salesforce Spring '27 Release Readiness for Admins"
-seo_description: "Prepare for Salesforce Spring '27 with verified dates, sandbox preview steps, release-update review, and a practical administrator testing checklist."
+seo_description: "Prepare for Salesforce Spring '27 using the instance date on Salesforce Trust. Confirm that maintenance date before any sandbox preview refresh."
 primary_keyword: Salesforce Spring 27 release
 secondary_keywords:
   - Salesforce Spring 27 release notes
@@ -28,8 +28,8 @@ long_tail_keywords:
   - Salesforce release readiness checklist for administrators
 search_intent: Informational and practical implementation guidance
 reading_time_minutes: 5
-cover_image_url: /images/blog/salesforce-spring-27-release-readiness-checklist.jpg
-cover_image_alt: "Editorial illustration of a release calendar and checklist on a warm ivory background with dark teal marks."
+cover_image_url: /images/blog/salesforce-spring-27-release-readiness-checklist.webp
+cover_image_alt: "Salesforce seasonal release calendar, readiness checklist and development sandbox illustration."
 related_service_id: salesforce-administration
 related_articles:
   - salesforce-to-salesforce-retirement-migration-guide
@@ -38,6 +38,7 @@ related_articles:
   - salesforce-web-console-vs-developer-console
 is_featured: true
 status: draft
+last_reviewed: "2026-12-18"
 sources:
   - title: "Admin Release Countdown: Get Ready for Spring '27"
     organization: Salesforce
@@ -53,37 +54,26 @@ sources:
     url: "https://status.salesforce.com/"
 ---
 
-The Salesforce Spring 27 release is the next seasonal platform upgrade, not a single feature you can turn on in one afternoon. Salesforce delivers three major releases a year. Spring '27 follows that pattern: some behavior changes automatically, some updates require an administrator to review them, and a few products retire on the release boundary.
+The Salesforce Spring 27 release is the next seasonal platform upgrade, not a single feature you can turn on in one afternoon. Spring '27 is the name of one of those releases. On December 18, 2026, the Admin blog countdown that listed pre-release, sandbox-preview, and production dates could not be retrieved. Do not refresh a sandbox, or promise a production weekend, from the dates that previously appeared in this article.
 
-Salesforce has published the preparation calendar. It has not yet published a complete list of every Spring '27 feature in the source used for this article. Treat feature lists that appear only in unofficial roundups as unverified until they are in the release notes.
+## What you can confirm yourself
 
-## What is already scheduled
+1. Open Salesforce Trust, find the instance, and read the maintenance tab. Trailhead's Winter '27 sharing unit tells administrators to do that for the date a release update is enforced. It does not publish a universal production calendar.
+2. Read the release notes after Salesforce posts them. Until those notes name a feature, do not add it to a test plan because a summary mentioned it.
+3. Salesforce's architecture blog says Salesforce-to-Salesforce retires with the Spring '27 release. That is a product retirement, not the full Spring '27 feature list. See the [migration guide](/blog/salesforce-to-salesforce-retirement-migration-guide).
 
-Salesforce's Admin blog, published December 14, 2026, gives these milestones:
-
-1. December 17, 2026: sign up for a pre-release Developer Edition, or sign back into a Winter '27 pre-release org.
-2. December 21, 2026: review the release notes for the products your organization uses.
-3. January 7, 2027, before 6 p.m. Pacific Time: refresh a sandbox if it is not already scheduled for preview.
-4. January 8, 2027: sandbox preview begins. Confirm the upgrade window for your sandbox instance on Salesforce Trust.
-5. January 15, February 5, and February 20, 2027: production rollout windows. Your instance uses one of those dates. Confirm it on the maintenance calendar rather than assuming the first date.
-6. January 20, 2027: Salesforce plans to publish an admin-focused feature roundup. That post is a guide, not a substitute for the notes.
-
-Specific Spring '27 product features are not listed here because they were not available in that countdown. Add them to your test plan only after the December 21 notes, or a later official update, name them.
+A pre-release Developer Edition, when Salesforce offers one, is a separate org. It does not contain your objects, Flows, or integrations. A sandbox preview is where those customizations meet the new release. Refresh a sandbox only after you have confirmed, on Trust or in Salesforce's own preview instructions, that the refresh is required. Refreshing copies production data and metadata according to the sandbox type.
 
 ## Prepare the preview environment
 
-A pre-release org is a separate Developer Edition. It is useful for learning. It does not contain your objects, Flows, permission sets, or integrations.
-
-Sandbox preview is where those customizations meet the new release. Use the Sandbox Preview instructions to see whether an instance stays on the current release or moves to preview. If you need early access and the sandbox is not on the preview instance, refresh it before the January 7 cutoff. Refreshing copies production data and metadata according to the sandbox type, so warn anyone using that sandbox.
-
-After preview starts, open Setup and search for Release Updates. Note items that need action, items that are overdue, and items that Salesforce has archived. Archived updates are not open tasks.
+After the preview org is available, open Setup and search for Release Updates. Note items that need action, items that are overdue, and items that Salesforce has archived. Archived updates are not open tasks. One Winter '27 example that Trailhead says will be enforced in Spring '27 is asynchronous sharing recalculation after large group or role changes. That is one update, not a description of the whole release.
 
 ## What to regression test
 
 Do not try to click every Setup page. Test the paths that break business work.
 
 - Record-triggered and autolaunched Flows that create or update records, especially those called by other automation. The [Flow testing](/blog/salesforce-flow-test-mode-testing-best-practices) and [Flow security](/blog/salesforce-flow-security-user-context-system-context) articles cover two Winter '27 changes that may already be in your org before Spring '27 arrives.
-- Apex tests in a non-production org. Production Apex stays read-only, including in [Web Console](/blog/salesforce-web-console-vs-developer-console).
+- Apex tests in a non-production org. Do not treat a browser editor as permission to change production Apex. The Web Console article's feature list could not be re-read on December 18, 2026.
 - Named credentials, connected apps, and outbound callouts. A preview sandbox should not point at a production endpoint unless that integration is designed for it.
 - Permission sets and sharing for a restricted user, not only for a system administrator.
 - Any Salesforce-to-Salesforce connection. That product is scheduled for full retirement in Spring '27. See the [migration guide](/blog/salesforce-to-salesforce-retirement-migration-guide).
@@ -99,7 +89,7 @@ Tell stakeholders the production window, what you will test, and what should sta
 Before preview:
 
 - Record the production and sandbox instance names.
-- Sign in to a pre-release org.
+- If a pre-release org is actually available, use it only to learn. It is not a copy of your metadata.
 - List business-critical Flows, Apex, and integrations.
 - Identify whether Salesforce-to-Salesforce is enabled.
 
@@ -117,21 +107,21 @@ After production upgrades:
 - Close or retest any preview defect.
 - Tell users what changed and what did not.
 
-Spring '27 readiness is a calendar plus a test list. The dates above are the verified milestones. The feature list still has to come from the release notes.
+Spring '27 readiness is your instance's Trust date plus a test list. The feature list has to come from the release notes. This article does not repeat calendar dates that could not be re-read on December 18, 2026.
 
 ## Frequently asked questions
 
 ### Has Salesforce published every Spring '27 feature?
 
-Not in the December 14, 2026 countdown. That post schedules the release notes for December 21, 2026. Use the notes, not a secondary summary, before you promise a feature to users.
+Do not assume that from this article. Use the release notes Salesforce posts for your clouds. A countdown page that could not be opened on December 18, 2026 is not evidence that the notes are or are not complete.
 
-### Does every org upgrade on January 15, 2027?
+### Does every org upgrade on the same day?
 
-No. Salesforce listed January 15, February 5, and February 20, 2027 as rollout windows. Match your instance on Salesforce Trust.
+No. Trailhead tells administrators to look up the instance maintenance date on Salesforce Trust. This article does not list production weekends.
 
 ### Is a pre-release org enough for testing?
 
-No. It is a separate Developer Edition. Test your metadata in a sandbox preview.
+No, when Salesforce provides one. It is a separate org. Test your metadata in a sandbox that contains your configuration.
 
 ## References
 
